@@ -7,10 +7,10 @@
 
 | | 3학년 2학기 | 4학년 2학기 | 주인공 |
 |---|---|---|---|
-| **국어** | ① 「국어사전 탐정냥」 국어사전 · 기본형 · 중심 문장 · 원인과 결과 · 흉내 내는 말 | ② 「사실이냥 의견이냥」 사실과 의견 · 인물 사건 배경 · 높임 표현 · 낱말 뜻 짐작 · 마음을 전하는 글 | 냥돌이 · 냥순이 (고양이) |
-| **수학** | ③ 「3학년 수학 한 바퀴」 곱셈 · 나눗셈 · 원 · 분수 · 들이와 무게 · 그림그래프 | ④ 「4학년 수학 한 바퀴」 분수 · 삼각형 · 소수 · 사각형 · 꺾은선그래프 · 다각형 | 뭉치 · 솜이 · 삐약이 (강아지) |
-| **과학** | ⑤ 「3학년 과학 한 바퀴」 동물 · 지표 · 물질의 상태 · 소리 | ⑥ 「4학년 과학 한 바퀴」 식물 · 물의 상태 변화 · 그림자와 거울 · 화산과 지진 | 뭉치 · 솜이 · 삐약이 |
-| **사회** | ⑦ 「3학년 사회 한 바퀴」 환경과 생활 · 옛날과 오늘날 · 가족 | ⑧ 「4학년 사회 한 바퀴」 민주주의 · 경제 · 사회 변화 · 문화 다양성 | 냥돌이 · 냥순이 |
+| **국어** | ① 「국어사전 탐정냥」 국어사전 · 기본형 · 중심 문장 · 원인과 결과 · 흉내 내는 말 | ② 「사실이냥 의견이냥」 사실과 의견 · 인물 사건 배경 · 높임 표현 · 낱말 뜻 짐작 · 마음을 전하는 글 | 냥돌이 · 냥순이 (고양이, 지난 그림 그대로) |
+| **수학** | ③ 「3학년 수학 한 바퀴」 곱셈 · 나눗셈 · 원 · 분수 · 들이와 무게 · 그림그래프 | ④ 「4학년 수학 한 바퀴」 분수 · 삼각형 · 소수 · 사각형 · 꺾은선그래프 · 다각형 | 뭉치 · 솜이 · 삐약이 (강아지, 지난 그림 그대로) |
+| **과학** | ⑤ 「3학년 과학 한 바퀴」 동물 · 지표 · 물질의 상태 · 소리 | ⑥ 「4학년 과학 한 바퀴」 식물 · 물의 상태 변화 · 그림자와 거울 · 화산과 지진 | **영희 · 철이** (과학송 그대로) |
+| **사회** | ⑦ 「3학년 사회 한 바퀴」 환경과 생활 · 옛날과 오늘날 · 가족 | ⑧ 「4학년 사회 한 바퀴」 민주주의 · 경제 · 사회 변화 · 문화 다양성 | **도토리 · 보리** (햄스터, 새 캐릭터) |
 
 **"간단히"의 기준 (8곡 공통)**
 - **1분 30초 ~ 2분**, 그림 **6장**
@@ -21,7 +21,8 @@
 
 **주의**
 - 3 · 4학년 사회 · 과학 · 수학은 **검정 교과서**라 단원 이름과 순서가 출판사마다 다릅니다. 여러 교과서에 공통으로 나오는 핵심만 넣었습니다. 블로그 글 첫 줄에 **"학교 시험 범위를 꼭 확인하세요"**를 넣어 주세요.
-- 과학 ⑤ · ⑥은 지난번 과학송(상 · 하)과 같은 단원 기준입니다.
+- 과학 ⑤ · ⑥은 지난번 과학송(상 · 하)과 같은 단원 기준, 같은 주인공(영희 · 철이)입니다.
+- **사회는 지금부터 햄스터 「도토리 · 보리」**가 주인공입니다. 말끝은 "~햄!", 구호는 "햄햄 사회 탐험대!"
 - 숫자 가사에 "십팔" 소리는 없습니다.
 
 **Exclude Styles (8곡 공통)**
@@ -256,7 +257,7 @@ cheerful Korean kids hip-hop pop sing-along, 106 BPM, boom-bap drums, funky bass
 
 **Style of Music**
 ```
-cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, handclaps, bubbling and puppy bark sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 50 seconds, no long intro
+cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, handclaps, bubbling and kids laughing sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 50 seconds, no long intro
 ```
 
 **Lyrics**
@@ -264,8 +265,8 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 [Intro]
 [Group shout]
 기말 기말! 다 맞혀!
-[Spoken, puppy voice]
-삼학년 이학기 과학, 한 바퀴 돌자다멍!
+[Spoken, kids voice]
+삼학년 이학기 과학, 한 바퀴 돌자!
 
 [Verse]
 땅, 물, 하늘, 사막, 극지방, 사는 곳에 맞게 사는 동물! (맞게!)
@@ -286,9 +287,9 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 모양도 부피도 바뀌는 기체! (기체!)
 물체가 떨리면 소리가 나, 세기와 높낮이! (떨림!)
 
-[Spoken, puppy voice]
-뭉치: 공기는 안 보이니까 아무것도 없는 거다멍!
-솜이: 땡! 공기도 공간을 차지하는 기체야!
+[Spoken, kids voice]
+철이: 공기는 안 보이니까 아무것도 없는 거지?
+영희: 땡! 공기도 공간을 차지하는 기체야!
 
 [Quiz]
 그릇에 따라 모양이 바뀌고 부피는 그대로인 것은? 삼, 이, 일! 액체!
@@ -297,7 +298,7 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 
 [Outro]
 [Group shout]
-기말 기말! 다 맞혔다멍!
+기말 기말! 다 맞혔다!
 [End]
 ```
 
@@ -312,7 +313,7 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 
 **Style of Music**
 ```
-cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, handclaps, water drop and puppy bark sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 50 seconds, no long intro
+cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, handclaps, water drop and kids laughing sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 50 seconds, no long intro
 ```
 
 **Lyrics**
@@ -320,8 +321,8 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 [Intro]
 [Group shout]
 기말 기말! 다 맞혀!
-[Spoken, puppy voice]
-사학년 이학기 과학, 한 바퀴 돌자다멍!
+[Spoken, kids voice]
+사학년 이학기 과학, 한 바퀴 돌자!
 
 [Verse]
 선인장은 굵은 줄기에 물을 저장해! (저장!)
@@ -342,9 +343,9 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 검고 구멍 많은 현무암, 밝고 알갱이 큰 화강암! (현무암, 화강암!)
 지진이 나면 책상 아래로! (책상 아래!)
 
-[Spoken, puppy voice]
-뭉치: 차가운 컵에 물이 새어 나왔다멍!
-솜이: 땡! 공기 속 수증기가 물방울로 맺힌 거야, 응결!
+[Spoken, kids voice]
+철이: 차가운 컵에 물이 새어 나왔어!
+영희: 땡! 공기 속 수증기가 물방울로 맺힌 거야, 응결!
 
 [Quiz]
 차가운 컵 겉에 물방울이 맺히는 것은? 삼, 이, 일! 응결!
@@ -353,7 +354,7 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 
 [Outro]
 [Group shout]
-기말 기말! 다 맞혔다멍!
+기말 기말! 다 맞혔다!
 [End]
 ```
 
@@ -368,7 +369,7 @@ cheerful Korean kids synth pop sing-along, 112 BPM, bright synth, gated drums, h
 
 **Style of Music**
 ```
-cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, handclaps, traditional janggu accents, cat meow sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 45 seconds, no long intro
+cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, handclaps, traditional janggu accents, squeaky hamster and sunflower seed crunch sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 45 seconds, no long intro
 ```
 
 **Lyrics**
@@ -376,8 +377,8 @@ cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, hand
 [Intro]
 [Group shout]
 기말 기말! 다 맞혀!
-[Spoken, cat voice]
-삼학년 이학기 사회, 냥냥 정리 시작이냥!
+[Spoken, cute hamster voice]
+삼학년 이학기 사회, 햄햄 정리 시작이햄!
 
 [Verse]
 산에서는 나무를, 바다에서는 물고기를, 들에서는 농사! (농사!)
@@ -390,15 +391,15 @@ cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, hand
 기말 기말! 다 맞혀!
 환경 따라, 옛날과 오늘, 우리 가족!
 기말 기말! 다 맞혀!
-냥냥 사회 탐험대!
+햄햄 사회 탐험대!
 
 [Verse 2]
 가족의 모습은 다양해, 다문화 가족, 한부모 가족! (다양해!)
 집안일은 모두 함께 나눠요! (함께!)
 
-[Spoken, cat voice]
-냥돌이: 정월 대보름엔 송편을 깨문다냥!
-냥순이: 땡! 정월 대보름엔 부럼! 송편은 추석!
+[Spoken, cute hamster voice]
+도토리: 정월 대보름엔 송편을 깨문다햄!
+보리: 땡! 정월 대보름엔 부럼! 송편은 추석!
 
 [Quiz]
 추석에 먹는 떡은? 삼, 이, 일! 송편!
@@ -407,7 +408,7 @@ cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, hand
 
 [Outro]
 [Group shout]
-기말 기말! 다 맞혔다냥!
+기말 기말! 다 맞혔다햄!
 [End]
 ```
 
@@ -415,7 +416,7 @@ cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, hand
 
 ## ⑧ 4학년 2학기 사회 「4학년 사회 한 바퀴」 — 파일: `기말-4사회.mp3`
 
-> 4-2 사회송 (상) · (하) 두 곡을 **한 곡으로 줄인 기말 정리판**입니다.
+> 4-2 사회송 (상) · (하) 두 곡을 **한 곡으로 줄인 기말 정리판**입니다. 주인공은 새 햄스터 도토리 · 보리.
 
 **Title**
 ```
@@ -424,7 +425,7 @@ cheerful Korean kids pop sing-along, 108 BPM, marching snare, glockenspiel, hand
 
 **Style of Music**
 ```
-cheerful Korean kids pop sing-along, 110 BPM, marching band snare, brass fanfare, handclaps, cat meow sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 50 seconds, no long intro
+cheerful Korean kids pop sing-along, 110 BPM, marching band snare, brass fanfare, handclaps, squeaky hamster and sunflower seed crunch sound effects, short simple lines with call-and-response kids choir echo, very clear Korean diction, playful, educational, about 1 minute 50 seconds, no long intro
 ```
 
 **Lyrics**
@@ -432,8 +433,8 @@ cheerful Korean kids pop sing-along, 110 BPM, marching band snare, brass fanfare
 [Intro]
 [Group shout]
 기말 기말! 다 맞혀!
-[Spoken, cat voice]
-사학년 이학기 사회, 냥냥 정리 시작이냥!
+[Spoken, cute hamster voice]
+사학년 이학기 사회, 햄햄 정리 시작이햄!
 
 [Verse]
 모두가 주인, 민주주의! 안 되면 다수결, 소수 의견도 존중! (존중!)
@@ -446,16 +447,16 @@ cheerful Korean kids pop sing-along, 110 BPM, marching band snare, brass fanfare
 기말 기말! 다 맞혀!
 민주주의, 현명한 선택, 바뀌는 세상!
 기말 기말! 다 맞혀!
-냥냥 사회 탐험대!
+햄햄 사회 탐험대!
 
 [Verse 2]
 아기는 적게 저출산, 어르신은 많이 고령화! (고령화!)
 인터넷은 정보화, 세계와 가까이 세계화! (세계화!)
 치우친 생각은 편견, 다르게 대하면 차별! (편견, 차별!)
 
-[Spoken, cat voice]
-냥돌이: 고양이는 다 생선만 좋아한다냥!
-냥순이: 땡! 그게 편견이야! 고양이마다 다 달라!
+[Spoken, cute hamster voice]
+도토리: 햄스터는 다 해바라기씨만 좋아한다햄!
+보리: 땡! 그게 편견이야! 햄스터마다 다 달라!
 
 [Quiz]
 많은 쪽 의견을 따르는 방법은? 삼, 이, 일! 다수결!
@@ -464,7 +465,7 @@ cheerful Korean kids pop sing-along, 110 BPM, marching band snare, brass fanfare
 
 [Outro]
 [Group shout]
-기말 기말! 다 맞혔다냥!
+기말 기말! 다 맞혔다햄!
 [End]
 ```
 
@@ -472,6 +473,6 @@ cheerful Korean kids pop sing-along, 110 BPM, marching band snare, brass fanfare
 
 ## Suno에서 고를 때 (8곡 공통)
 - **2분 안**, 낱말이 또렷한 것 (특히 기본형 · 중심 문장 · 이등변 · 응결 · 퇴적 · 희소성)
-- "냥돌이: / 냥순이: / 뭉치: / 솜이:" 이름표를 읽어 버리면 그 줄의 이름표를 지우고 다시 만드세요.
+- "냥돌이: / 냥순이: / 뭉치: / 솜이: / 철이: / 영희: / 도토리: / 보리:" 이름표를 읽어 버리면 그 줄의 이름표를 지우고 다시 만드세요.
 - 퀴즈 "삼, 이, 일!" 뒤에 답할 틈이 있는지 확인
 - 받으면 제가 만드는 것: 영상(1080p) · **블로그용 요약 이미지(가사 정리 카드 1장)** · 썸네일 · 쇼츠
