@@ -1058,6 +1058,32 @@ def draw_map(img, t):
 # song.json "recap": {"start": 초(없으면 마지막 가사 끝), "pages": [{"title": "...", "items": ["...", ...]}, ...]}
 # 마지막 가사 뒤 남는 시간이 10초 이상이면 2장, 짧으면 1장, 3초 안 되면 안 보여 줌.
 RECAP = CFG.get("recap")
+# 블로그 안내: song.json "promo": true 이면 처음(인트로)과 끝 정리 카드에 넣음. 글자를 바꾸려면 "promo": ["처음 글", "정리 카드 글"]
+_P = CFG.get("promo")
+PROMO = (list(_P) if isinstance(_P, list) else ["학습 자료 · 문제집 무료!  블로그 「호크마 차일드 스터디」에서 받으세요",
+                                               "학습 자료와 문제집은 「호크마 차일드 스터디」 블로그에서 무료로 받을 수 있어요!"]) if _P else None
+_PROMO_IMG = []
+
+
+def draw_promo(img, t):
+    """처음 7초 동안 화면 위쪽에 블로그 안내 띠."""
+    if not PROMO:
+        return
+    t1 = max(7.0, CFG.get("intro_end", 6) + 1)
+    a = ease((t - .6) / .6) * ease((t1 - t) / .6)
+    if a <= 0:
+        return
+    if not _PROMO_IMG:
+        lab = tx().label(PROMO[0], FONT_BODY, 46, "Black", (255, 255, 255), shadow=0)
+        h, w = lab.shape[:2]
+        bw, bh = w + 90, h + 34
+        band = Image.new("RGBA", (bw * 2, bh * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(band).rounded_rectangle((0, 0, bw * 2 - 1, bh * 2 - 1), bh, fill=(40, 110, 220, 235), outline=(255, 255, 255, 255), width=8)
+        b = np.asarray(band.resize((bw, bh), Image.LANCZOS), np.float32) / 255
+        over(b[..., :3], lab, 45, 17)
+        _PROMO_IMG.append(b)
+    b = _PROMO_IMG[0]
+    over(img, b, (W - b.shape[1]) // 2, 70, a)
 _RECAP_IMG = {}
 RC_W, RC_H = 1720, 900
 RC_COLS = [(40, 110, 220), (225, 35, 45), (40, 150, 70), (150, 80, 200), (230, 120, 20), (20, 140, 160)]
@@ -1087,7 +1113,8 @@ def recap_image(i, page, n):
         stk = recap_sticker(i, page)
         items = page.get("items", [])
         k = max(1, len(items))
-        gap = min(130, (RC_H - 220) / k)
+        promo = PROMO and page.get("promo", True)
+        gap = min(130, (RC_H - 220 - (110 if promo else 0)) / k)
         size = min(58, int(gap * .5))
         y = 200 + gap / 2
         for j, it in enumerate(items):
@@ -1100,9 +1127,13 @@ def recap_image(i, page, n):
                     for p in re.split(r"(\d+/\d+)", it))
             c.text((170 + w / 2, y), it, sz, (60, 40, 30))
             y += gap
+        if promo:
+            c.d.rounded_rectangle([60 * SS, (RC_H - 118) * SS, (RC_W - 60) * SS, (RC_H - 34) * SS], 40 * SS, fill=(40, 110, 220))
+            c.text((RC_W / 2, RC_H - 76), PROMO[1], c.fit(PROMO[1], 44, RC_W - 200), (255, 255, 255))
         card = c.im.resize((RC_W, RC_H), Image.LANCZOS)
         if stk is not None:
-            card.alpha_composite(stk, (RC_W - stk.width - 50, RC_H - stk.height - (40 if stk.info.get("cut") else (RC_H - 150 - stk.height) // 2)))
+            bottom = RC_H - (130 if promo else 40)
+            card.alpha_composite(stk, (RC_W - stk.width - 50, bottom - stk.height if stk.info.get("cut") else 170 + (bottom - 170 - stk.height) // 2))
         _RECAP_IMG[i] = np.asarray(card, np.float32) / 255
     return _RECAP_IMG[i]
 
@@ -1189,6 +1220,7 @@ def overlay(img, t):
     if t_in <= t < t_out and not rc:
         draw_timeline(img, t, r)
     draw_recap(img, t)
+    draw_promo(img, t)
     draw_channel(img)
     fade = min(1, t / .8, (DURATION - t) / 1.5)
     img *= max(0, fade)
