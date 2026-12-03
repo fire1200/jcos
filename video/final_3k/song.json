@@ -1,7 +1,32 @@
 {
+  "duration": 114.6,
   "title": "국어사전 탐정냥",
   "subtitle": "3학년 2학기 국어 기말평가송",
-  "promo": true,
+  "timeline_years": [
+    "핵심 정리",
+    "한 번 더",
+    "퀴즈"
+  ],
+  "intro_end": 9.0,
+  "outro_start": 115.6,
+  "scenes": [
+    [
+      0,
+      "magic",
+      11
+    ]
+  ],
+  "effects": {},
+  "fill_gaps": true,
+  "layout": "science",
+  "intro_shots": [
+    "f3k_01"
+  ],
+  "outro_shots": [
+    "f3k_06"
+  ],
+  "gap_montage": 2.5,
+  "split_long": 99,
   "recap": {
     "pages": [
       {
@@ -25,5 +50,6 @@
         "sticker": "stk_cat_2"
       }
     ]
-  }
+  },
+  "promo": true
 }

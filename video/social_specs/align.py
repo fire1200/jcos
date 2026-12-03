@@ -90,7 +90,7 @@ with open(out, "w", newline="", encoding="utf-8") as fh:
         w.writerow([f"{s:.2f}", f"{e:.2f}", kind, text, year, event, shot])
 hooks = [start[i] for i, r in enumerate(rows) if r[0] == "hook"]
 cfg = {"duration": dur, "title": "", "subtitle": "", "timeline_years": years,
-       "intro_end": round(hooks[0], 2) if hooks else 6.0, "outro_start": dur + 1,
+       "intro_end": round(hooks[0], 2) if hooks and os.environ.get("PANEL", "math") else round(next((start[i] for i, r in enumerate(rows) if r[0] != "intro"), 6.0), 2), "outro_start": dur + 1,
        "scenes": [[0, "magic", 11]], "effects": {}, "fill_gaps": True, "layout": "science",
        "intro_shots": [rows[0][3]], "outro_shots": [rows[-1][3]], "gap_montage": 2.5, "split_long": 99}
 if os.environ.get("PANEL", "math"):
