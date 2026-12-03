@@ -32,6 +32,8 @@
   .ov-card .e { font-size: clamp(12px, 2vw, 22px); font-weight: 700; }
   .ov-sub { position: absolute; bottom: 9%; left: 4%; right: 4%; text-align: center; font-size: clamp(14px, 3vw, 34px); font-weight: 800; pointer-events: none; text-shadow: 0 2px 10px #000, 0 0 3px #000; }
   .ov-sub .done { color: var(--accent); }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .9em; line-height: 1.0; margin: 0 .12em; }
+  .frac > span:first-child { border-bottom: .09em solid currentColor; padding: 0 .12em; }
   /* 과학송 화면 배치: 실제 영상과 같은 비율 (단원 이름 맨 위 작게, 설명 크게, 채널 이름 오른쪽 위, 자막 작게) */
   .player { container-type: inline-size; }
   .ov-ch { display: none; position: absolute; top: .6%; right: 1%; font-size: 1.8cqw; font-weight: 700; opacity: .75; pointer-events: none; text-shadow: 0 1px 6px #000; }
@@ -240,6 +242,10 @@ async function load(key) {
   rows = best && best.rows.length ? best.rows : JSON.parse(JSON.stringify(original));
   sel = 0; render(); msg(from ? from + "에서 이전 작업을 불러왔습니다." : old ? "가사나 음원이 바뀌어 예전 작업 대신 새로 시작합니다." : "");
 }
+const FRAC = /(\d+)\/(\d+)/g;
+function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+// 1/5 처럼 적힌 분수를 진짜 분수(분자 위, 가로선, 분모 아래)로 보여 주기
+function fracHTML(t) { return esc(t).replace(FRAC, '<span class="frac"><span>$1</span><span>$2</span></span>'); }
 function render() {
   const tb = $("rows"); tb.innerHTML = ""; lastScrolled = -1; edShown = -1;
   rows.forEach((r, i) => {
@@ -247,7 +253,7 @@ function render() {
     const o = rows.length === original.length ? original[i] : null;
     if (o && (Math.abs(o.start - r.start) > .005 || Math.abs(o.end - r.end) > .005 || o.text !== r.text)) tr.className = "changed";
     tr.innerHTML = `<td class="k">${i + 1}</td><td class="t">${fmt(r.start)}</td><td class="t">${fmt(r.end)}</td><td class="k">${KIND[r.kind] || r.kind}</td><td></td>`;
-    tr.lastChild.textContent = r.text;
+    tr.lastChild.innerHTML = fracHTML(r.text);
     tr.onclick = () => { sel = i; video.currentTime = Math.max(0, r.start - 1); paint(); };
     tr.ondblclick = () => { sel = i; paint(); $("ed-text").focus(); $("ed-text").select(); };
     tb.appendChild(tr);
@@ -270,9 +276,9 @@ function paint() {
   const sub = $("ovsub"), card = $("ovcard");
   if (a >= 0) {
     const r = rows[a], p = Math.min(1, Math.max(0, (t - r.start) / (r.end - r.start) / .92));
-    const n = Math.round(r.text.length * p);
-    sub.innerHTML = ""; const d = document.createElement("span"); d.className = "done"; d.textContent = r.text.slice(0, n);
-    sub.append(d, document.createTextNode(r.text.slice(n)));
+    let n = Math.round(r.text.length * p);
+    for (const m of r.text.matchAll(FRAC)) if (n > m.index && n < m.index + m[0].length) n = m.index + m[0].length;   // 분수 가운데서 자르지 않기
+    sub.innerHTML = '<span class="done">' + fracHTML(r.text.slice(0, n)) + "</span>" + fracHTML(r.text.slice(n));
     card.querySelector(".y").textContent = r.year || ""; card.querySelector(".e").textContent = r.event || "";
     card.classList.toggle("hook", r.kind === "hook" || r.kind === "gang");
   } else { sub.textContent = ""; card.querySelector(".y").textContent = ""; card.querySelector(".e").textContent = ""; }
@@ -480,7 +486,7 @@ function check() {
 }
 $("save").onclick = async () => { const bad = check(); if (await download(SONGS[songKey].file + "_timing.csv", toCSV(rows)) === false) return;
   msg(bad.length ? "저장했습니다. 확인할 줄: " + bad.join(", ") + " (끝이 시작보다 빠르거나 다음 줄과 겹침)" : "저장했습니다. 받은 파일을 그대로 보내 주세요.", bad.length); };
-$("srt").onclick = () => download(SONGS[songKey].file + ".srt", rows.map((r, i) => `${i + 1}\n${srtTime(r.start)} --> ${srtTime(r.end)}\n${r.text}\n`).join("\n"));
+$("srt").onclick = () => download(SONGS[songKey].file + ".srt", rows.map((r, i) => `${i + 1}\n${srtTime(r.start)} --> ${srtTime(r.end)}\n${r.text.replace(FRAC, "$2분의 $1")}\n`).join("\n"));
 $("undo").onclick = undo;
 let resetArmed = null;
 $("reset").onclick = () => {

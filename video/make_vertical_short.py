@@ -8,6 +8,7 @@
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -32,7 +33,53 @@ def font(path, size, weight=None):
     return f
 
 
+FRAC_RE = re.compile(r"(\d+)/(\d+)")
+
+
+def frac_label(text, f, fs, fill, stroke):
+    """'2/5' 같은 분수를 진짜 분수(분자 위 · 가로선 · 분모 아래)로 그린 글자 그림."""
+    parts, last = [], 0
+    for m in FRAC_RE.finditer(text):
+        if m.start() > last:
+            parts.append(("t", text[last:m.start()]))
+        parts.append(("f", m.group(1), m.group(2)))
+        last = m.end()
+    if last < len(text):
+        parts.append(("t", text[last:]))
+    ref = f.getbbox("가")
+    mid = (ref[1] + ref[3]) / 2
+    nb = fs.getbbox("0")
+    nh = nb[3] - nb[1]
+    gap = max(6, int(f.size * .15))
+    top, bot = min(ref[1], mid - gap - nh) - stroke - 4, max(ref[3], mid + gap + nh) + stroke + 4
+    ws = [f.getlength(p[1]) if p[0] == "t" else max(fs.getlength(p[1]), fs.getlength(p[2])) + f.size * .3 for p in parts]
+    im = Image.new("RGBA", (int(sum(ws)) + 2 * stroke + 30, int(bot - top) + 30), (0, 0, 0, 0))
+    for dx, dy, col, sw in ((5, 7, (0, 0, 0, 120), stroke), (0, 0, fill, stroke)):
+        d = ImageDraw.Draw(im)
+        x, oy = 15 + stroke + dx, 15 - top + dy
+        for p, w in zip(parts, ws):
+            if p[0] == "t":
+                d.text((x, oy), p[1], font=f, fill=col, stroke_width=sw, stroke_fill=(30, 20, 15) if col == fill else col)
+            else:
+                cx, ly, lw = x + w / 2, oy + mid, w - f.size * .14
+                lt = max(4, int(f.size * .08))
+                if col == fill:
+                    d.rectangle((cx - lw / 2 - sw / 2, ly - lt / 2 - sw / 2, cx + lw / 2 + sw / 2, ly + lt / 2 + sw / 2), fill=(30, 20, 15))
+                d.rectangle((cx - lw / 2, ly - lt / 2, cx + lw / 2, ly + lt / 2), fill=col)
+                for t, yy, an in ((p[1], ly - gap, "mb"), (p[2], ly + gap, "mt")):
+                    d.text((cx, yy), t, font=fs, fill=col, anchor=an, stroke_width=sw, stroke_fill=(30, 20, 15) if col == fill else col)
+            x += w
+    return im
+
+
 def label(text, path, size, fill, weight=None, stroke=8, maxw=1000):
+    if FRAC_RE.search(text):
+        while True:
+            f, fs = font(path, size, weight), font(path, int(size * .8), weight)
+            im = frac_label(text, f, fs, fill, stroke)
+            if im.width - 30 <= maxw or size <= 36:
+                return im
+            size -= 4
     while True:
         f = font(path, size, weight)
         b = f.getbbox(text, stroke_width=stroke)
