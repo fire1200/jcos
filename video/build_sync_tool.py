@@ -88,6 +88,20 @@ WEB_VIDEO = {"joseon_early_rap": "/_blob/61bdc5240ff2935162e047be45eb4fbb",
              "modern_history_rap": "/_blob/367452f58037b0823d2629cc86349b8c"}
 
 
+# 목록은 최근에 추가한 곡이 위로: 같은 묶음(이름 앞부분이 같은 곡들) 안의 순서는 그대로, 묶음은 최신부터
+def _group(k):
+    return k.split("_")[0] if not k.startswith("math_") else "math_" + ("deep" if k[6:7].isalpha() and k[6:7] in "dctnf" or k[7:8] in "dntcf" else "f")
+
+
+_runs = []
+for _s in SONGS:
+    if _runs and _group(_runs[-1][-1][0]) == _group(_s[0]):
+        _runs[-1].append(_s)
+    else:
+        _runs.append([_s])
+SONGS = [s for run in reversed(_runs) for s in run]
+
+
 def build(web):
     data = {k: {"name": n, "file": f,
                 # 내려받아 쓰는 버전: 같은 폴더의 싱크용 영상을 자동으로 엶
