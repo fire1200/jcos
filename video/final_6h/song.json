@@ -1,7 +1,32 @@
 {
+  "duration": 114.6,
   "title": "6학년 사회 한 바퀴",
   "subtitle": "6학년 2학기 사회 기말평가송",
-  "promo": true,
+  "timeline_years": [
+    "핵심 정리",
+    "한 번 더",
+    "퀴즈"
+  ],
+  "intro_end": 10.5,
+  "outro_start": 115.6,
+  "scenes": [
+    [
+      0,
+      "magic",
+      11
+    ]
+  ],
+  "effects": {},
+  "fill_gaps": true,
+  "layout": "science",
+  "intro_shots": [
+    "f6h_01"
+  ],
+  "outro_shots": [
+    "f6h_06"
+  ],
+  "gap_montage": 2.5,
+  "split_long": 99,
   "recap": {
     "pages": [
       {
@@ -26,5 +51,6 @@
         "sticker": "stk_ham_2"
       }
     ]
-  }
+  },
+  "promo": true
 }
