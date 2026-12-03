@@ -91,12 +91,16 @@ with open(out, "w", newline="", encoding="utf-8") as fh:
 hooks = [start[i] for i, r in enumerate(rows) if r[0] == "hook"]
 cfg = {"duration": dur, "title": "", "subtitle": "", "timeline_years": years,
        "intro_end": round(hooks[0], 2) if hooks else 6.0, "outro_start": dur + 1,
-       "scenes": [[0, "magic", 11]], "effects": {}, "fill_gaps": True, "layout": "science", "panel": "math",
+       "scenes": [[0, "magic", 11]], "effects": {}, "fill_gaps": True, "layout": "science",
        "intro_shots": [rows[0][3]], "outro_shots": [rows[-1][3]], "gap_montage": 2.5, "split_long": 99}
+if os.environ.get("PANEL", "math"):
+    cfg["panel"] = os.environ.get("PANEL", "math")
 p = os.path.join(song, "song.json")
 if os.path.exists(p):
     old = json.load(open(p))
-    cfg["title"], cfg["subtitle"] = old.get("title", ""), old.get("subtitle", "")
+    for k in ("title", "subtitle", "recap", "promo"):
+        if k in old:
+            cfg[k] = old[k]
 json.dump(cfg, open(p, "w"), ensure_ascii=False, indent=2)
 low = [(rows[i][4][:20], round(S[i][pick[i]], 2)) for i in range(n) if S[i][pick[i]] < 0.3]
 print(tag, "lines", n, "unmatched", len(low), low[:8])
