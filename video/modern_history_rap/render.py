@@ -1092,17 +1092,28 @@ RC_COLS = [(40, 110, 220), (225, 35, 45), (40, 150, 70), (150, 80, 200), (230, 1
 def recap_pages():
     if not RECAP:
         return 0, 0, []
-    rows = LINES
-    t0 = RECAP.get("start") or ((max(r["end"] for r in rows) + .2) if rows else DURATION)
-    tail = DURATION - t0
+    rows = sorted(LINES, key=lambda r: r["start"])
     pages = RECAP.get("pages", [])
+    if RECAP.get("start"):
+        t0, t1 = RECAP["start"], RECAP.get("end", DURATION)
+    elif not rows:
+        t0, t1 = DURATION, DURATION
+    else:
+        # 퀴즈가 끝난 뒤 반주만 남는 가장 긴 빈 곳 (노래 끝, 또는 마지막 "다 맞혔다!" 앞의 쉬는 곳)
+        qi = max([i for i, r in enumerate(rows) if r["kind"] in ("quiz", "quizr")] or [0])
+        gaps = [(rows[i + 1]["start"] - rows[i]["end"], rows[i]["end"] + .2, rows[i + 1]["start"] - .2) for i in range(qi, len(rows) - 1)]
+        end = max(r["end"] for r in rows)
+        gaps.append((DURATION - end, end + .2, DURATION))
+        _, t0, t1 = max(gaps)
+    tail = t1 - t0
     if tail < 3:
-        return t0, DURATION, []
-    return t0, DURATION, pages[:2] if tail >= 10 else pages[:1]
+        return t0, t1, []
+    return t0, t1, pages[:2] if tail >= 10 else pages[:1]
 
 
 def recap_image(i, page, n):
     if i not in _RECAP_IMG:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
         from math_panel import Canvas
         c = Canvas(FONT_BODY, RC_W, RC_H)
         SS = 2
@@ -1139,8 +1150,8 @@ def recap_image(i, page, n):
 
 
 def recap_on(t):
-    t0, _, pages = recap_pages()
-    return bool(pages) and t >= t0
+    t0, t1, pages = recap_pages()
+    return bool(pages) and t0 <= t < t1
 
 
 STK_D = 430
@@ -1185,13 +1196,13 @@ def recap_sticker(i, page):
 
 def draw_recap(img, t):
     t0, t1, pages = recap_pages()
-    if not pages or t < t0:
+    if not pages or t < t0 or t >= t1:
         return False
     n = len(pages)
     span = (t1 - t0) / n
     i = min(n - 1, int((t - t0) / span))
-    a = ease((t - (t0 + i * span)) / .6) * ease((t0 + (i + 1) * span - t) / .5 if i < n - 1 else 1)
-    dim = ease((t - t0) / .6)
+    a = ease((t - (t0 + i * span)) / .6) * ease((t0 + (i + 1) * span - t) / .5 if i < n - 1 or t1 < DURATION - .1 else 1)
+    dim = ease((t - t0) / .6) * (ease((t1 - t) / .5) if t1 < DURATION - .1 else 1)
     img *= 1 - .45 * dim
     over(img, recap_image(i, pages[i], n), (W - RC_W) // 2, (H - RC_H) // 2 + 20, a)
     return True
