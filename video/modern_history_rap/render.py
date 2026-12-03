@@ -1054,6 +1054,118 @@ def draw_map(img, t):
     over(img, map_image(key), MAP_X, MAP_Y, a * k)
 
 
+# ---------------------------------------------------------------- 끝 정리 화면 (recap)
+# song.json "recap": {"start": 초(없으면 마지막 가사 끝), "pages": [{"title": "...", "items": ["...", ...]}, ...]}
+# 마지막 가사 뒤 남는 시간이 10초 이상이면 2장, 짧으면 1장, 3초 안 되면 안 보여 줌.
+RECAP = CFG.get("recap")
+_RECAP_IMG = {}
+RC_W, RC_H = 1720, 900
+RC_COLS = [(40, 110, 220), (225, 35, 45), (40, 150, 70), (150, 80, 200), (230, 120, 20), (20, 140, 160)]
+
+
+def recap_pages():
+    if not RECAP:
+        return 0, 0, []
+    rows = LINES
+    t0 = RECAP.get("start") or ((max(r["end"] for r in rows) + .2) if rows else DURATION)
+    tail = DURATION - t0
+    pages = RECAP.get("pages", [])
+    if tail < 3:
+        return t0, DURATION, []
+    return t0, DURATION, pages[:2] if tail >= 10 else pages[:1]
+
+
+def recap_image(i, page, n):
+    if i not in _RECAP_IMG:
+        from math_panel import Canvas
+        c = Canvas(FONT_BODY, RC_W, RC_H)
+        SS = 2
+        c.d.rounded_rectangle([0, 0, RC_W * SS - 1, RC_H * SS - 1], 48 * SS, fill=(255, 253, 245, 248), outline=(255, 255, 255, 255), width=8 * SS)
+        c.d.rounded_rectangle([40 * SS, 34 * SS, (RC_W - 40) * SS, 150 * SS], 44 * SS, fill=(255, 214, 64))
+        head = page.get("title", "꼭 알아야 할 핵심") + ("  " + "①②"[i] if n > 1 else "")
+        c.text((RC_W / 2, 92), head, c.fit(head, 64, RC_W - 140))
+        stk = recap_sticker(i, page)
+        items = page.get("items", [])
+        k = max(1, len(items))
+        gap = min(130, (RC_H - 220) / k)
+        size = min(58, int(gap * .5))
+        y = 200 + gap / 2
+        for j, it in enumerate(items):
+            col = RC_COLS[j % len(RC_COLS)]
+            c.circle((110, y), size * .62, col, None, 0)
+            c.text((110, y), str(j + 1), int(size * .8), (255, 255, 255))
+            sz = c.fit(it, size, RC_W - 240 - (STK_D + 40 if stk else 0))
+            f, fs = c.font(sz), c.font(sz * .9)
+            w = sum((max(fs.getlength(q) for q in p.split("/")) / SS + sz * .3) if re.fullmatch(r"\d+/\d+", p) else f.getlength(p) / SS
+                    for p in re.split(r"(\d+/\d+)", it))
+            c.text((170 + w / 2, y), it, sz, (60, 40, 30))
+            y += gap
+        card = c.im.resize((RC_W, RC_H), Image.LANCZOS)
+        if stk is not None:
+            card.alpha_composite(stk, (RC_W - stk.width - 50, RC_H - stk.height - (40 if stk.info.get("cut") else (RC_H - 150 - stk.height) // 2)))
+        _RECAP_IMG[i] = np.asarray(card, np.float32) / 255
+    return _RECAP_IMG[i]
+
+
+def recap_on(t):
+    t0, _, pages = recap_pages()
+    return bool(pages) and t >= t0
+
+
+STK_D = 430
+
+
+def recap_sticker(i, page):
+    """정리 카드 오른쪽 빈 자리에 넣을 캐릭터: 배경이 투명한 그림이면 그대로, 아니면 동그랗게 잘라 스티커로."""
+    name = page.get("sticker")
+    if not name:
+        cand = (CFG.get("intro_shots") or [])[:1] + (CFG.get("outro_shots") or [])[-1:]
+        if not cand:
+            return None
+        name = cand[min(i, len(cand) - 1)]
+    path = os.path.join(IMAGES, name if name.endswith(".png") else name + ".png")
+    if not os.path.exists(path):
+        return None
+    im = Image.open(path)
+    if im.mode == "RGBA" and im.getchannel("A").getextrema()[0] < 250:   # 투명 배경 캐릭터
+        im.thumbnail((STK_D + 40, RC_H - 200), Image.LANCZOS)
+        im.info["cut"] = True
+        return im
+    im = im.convert("RGB")
+    bx = page.get("box")   # 비율 (x0, y0, x1, y1), 없으면 그림 오른쪽 2/3의 가운데
+    if bx:
+        im = im.crop((int(bx[0] * im.width), int(bx[1] * im.height), int(bx[2] * im.width), int(bx[3] * im.height)))
+    else:
+        side = int(min(im.height * .82, im.width * .6))
+        cx, cy = int(im.width * .64), int(im.height * .45)
+        im = im.crop((cx - side // 2, cy - side // 2, cx + side // 2, cy + side // 2))
+    D, R = STK_D, 14
+    im = im.resize((D, D), Image.LANCZOS).convert("RGBA")
+    m = Image.new("L", (D * 2, D * 2), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, D * 2 - 1, D * 2 - 1), fill=255)
+    im.putalpha(m.resize((D, D), Image.LANCZOS))
+    out = Image.new("RGBA", (D + 2 * R, D + 2 * R), (0, 0, 0, 0))
+    ring = Image.new("L", ((D + 2 * R) * 2,) * 2, 0)
+    ImageDraw.Draw(ring).ellipse((0, 0, (D + 2 * R) * 2 - 1, (D + 2 * R) * 2 - 1), fill=255)
+    out.paste((255, 214, 64, 255), (0, 0), ring.resize((D + 2 * R,) * 2, Image.LANCZOS))
+    out.alpha_composite(im, (R, R))
+    return out
+
+
+def draw_recap(img, t):
+    t0, t1, pages = recap_pages()
+    if not pages or t < t0:
+        return False
+    n = len(pages)
+    span = (t1 - t0) / n
+    i = min(n - 1, int((t - t0) / span))
+    a = ease((t - (t0 + i * span)) / .6) * ease((t0 + (i + 1) * span - t) / .5 if i < n - 1 else 1)
+    dim = ease((t - t0) / .6)
+    img *= 1 - .45 * dim
+    over(img, recap_image(i, pages[i], n), (W - RC_W) // 2, (H - RC_H) // 2 + 20, a)
+    return True
+
+
 # CLEAN=1: 자막·연도 카드·연도 바 없이 그림만 (싱크 도구에서 쓸 미리보기용)
 CLEAN = os.environ.get("CLEAN") == "1"
 
@@ -1067,14 +1179,16 @@ def overlay(img, t):
         draw_title(img, t, 0.2, t_in)
     if t >= t_out:
         draw_title(img, t, t_out + .4, DURATION + 5, y=440)
-    if GEO:
+    rc = recap_on(t)
+    if GEO and not rc:
         draw_map(img, t)
-    if r:
+    if r and not rc:
         if r["kind"] not in ("intro", "outro"):
             draw_card(img, r, t)
         draw_subtitle(img, r, t)
-    if t_in <= t < t_out:
+    if t_in <= t < t_out and not rc:
         draw_timeline(img, t, r)
+    draw_recap(img, t)
     draw_channel(img)
     fade = min(1, t / .8, (DURATION - t) / 1.5)
     img *= max(0, fade)
