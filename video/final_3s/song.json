@@ -3,8 +3,8 @@
   "title": "3학년 과학 한 바퀴",
   "subtitle": "3학년 2학기 과학 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "동물과 땅의 변화",
+    "물질과 소리",
     "퀴즈"
   ],
   "intro_end": 9.32,
@@ -53,5 +53,6 @@
       }
     ]
   },
-  "promo": true
+  "promo": true,
+  "panel": "math"
 }

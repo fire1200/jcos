@@ -3,8 +3,8 @@
   "title": "4학년 사회 한 바퀴",
   "subtitle": "4학년 2학기 사회 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "민주주의와 경제",
+    "사회 변화",
     "퀴즈"
   ],
   "intro_end": 12.46,
@@ -53,5 +53,6 @@
       }
     ]
   },
-  "promo": true
+  "promo": true,
+  "panel": "math"
 }

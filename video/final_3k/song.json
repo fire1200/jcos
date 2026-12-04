@@ -3,8 +3,8 @@
   "title": "국어사전 탐정냥",
   "subtitle": "3학년 2학기 국어 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "국어사전과 문단",
+    "원인과 결과",
     "퀴즈"
   ],
   "intro_end": 10.33,
@@ -51,5 +51,6 @@
       }
     ]
   },
-  "promo": true
+  "promo": true,
+  "panel": "math"
 }

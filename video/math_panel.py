@@ -2254,3 +2254,8 @@ RULES["math_4f_formula"] = [
     R("C:빌리기2", "한 판 잘라 오기", [], "fpb", stage=2),
     R("C:열조각", "한 판은 몇 조각?", [], "fborrow", wrong=True, w=2),
 ]
+
+
+# 기말평가송 낱말 카드 (final_cards.py)
+from final_cards import rules as _final_rules  # noqa: E402
+RULES.update(_final_rules())

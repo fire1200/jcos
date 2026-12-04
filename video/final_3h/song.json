@@ -3,8 +3,8 @@
   "title": "3학년 사회 한 바퀴",
   "subtitle": "3학년 2학기 사회 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "환경과 옛날 생활",
+    "다양한 가족",
     "퀴즈"
   ],
   "intro_end": 11.05,
@@ -52,5 +52,6 @@
       }
     ]
   },
-  "promo": true
+  "promo": true,
+  "panel": "math"
 }

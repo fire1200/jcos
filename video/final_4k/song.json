@@ -3,8 +3,8 @@
   "title": "사실이냥 의견이냥",
   "subtitle": "4학년 2학기 국어 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "사실과 의견",
+    "마음을 전하는 글",
     "퀴즈"
   ],
   "intro_end": 10.5,
@@ -51,5 +51,6 @@
       }
     ]
   },
-  "promo": true
+  "promo": true,
+  "panel": "math"
 }
