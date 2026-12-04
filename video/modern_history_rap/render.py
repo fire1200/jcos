@@ -1065,7 +1065,29 @@ def map_image(key):
                 spec["box"] = tuple(spec["box"])
             spec["labels"] = [tuple(x) for x in spec.get("labels", [])]
         _MAP_IMG[key] = np.asarray(_MAP_PANEL.draw(**spec), np.float32) / 255
+        if MATH and CFG.get("panel_fit"):
+            _MAP_IMG[key] = fit_panel(_MAP_IMG[key])
     return _MAP_IMG[key]
+
+
+def fit_panel(p, pad=46, r=36):
+    """글자만 있는 카드는 아래 빈 곳을 잘라 내용 높이에 맞추고, 그림이 비치지 않게 불투명하게."""
+    h, w = p.shape[:2]
+    inner = p[120:h - 20, 30:w - 30, :3]
+    ink = np.abs(inner - p[130, w // 2, :3]).max(axis=(1, 2)) > .08
+    rows = np.nonzero(ink)[0]
+    h2 = int(min(h, max(260, (rows[-1] + 120 + pad) if len(rows) else 260)))
+    if h2 >= h - 10:
+        out = p.copy()
+    else:
+        bg = Image.new("RGBA", (w * 2, h2 * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(bg).rounded_rectangle([0, 0, w * 2 - 1, h2 * 2 - 1], r * 2, fill=(255, 253, 245, 255),
+                                             outline=(255, 255, 255, 255), width=12)
+        out = np.asarray(bg.resize((w, h2), Image.LANCZOS), np.float32) / 255
+        out[:h2 - r - 4] = p[:h2 - r - 4]
+    a = out[..., 3]
+    out[..., 3] = np.where(a > .5, 1.0, a)
+    return out
 
 
 def draw_map(img, t):

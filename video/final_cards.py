@@ -357,6 +357,7 @@ def apply(song, here=os.path.dirname(os.path.abspath(__file__))):
     j = json.load(open(sp, encoding="utf-8"))
     j["panel"] = "math"
     j["timeline_years"] = [d["topics"][0], d["topics"][1], "퀴즈"]
+    j["panel_fit"] = True   # 카드 높이를 글자에 맞춤
     json.dump(j, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return [(r["kind"], r["event"], r["text"][:24]) for r in rows]
 

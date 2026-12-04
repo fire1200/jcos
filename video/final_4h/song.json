@@ -55,5 +55,6 @@
   },
   "promo": true,
   "panel": "math",
-  "preview": 2
+  "preview": 2,
+  "panel_fit": true
 }
