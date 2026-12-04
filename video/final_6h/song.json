@@ -7,7 +7,7 @@
     "통일과 지구촌",
     "퀴즈"
   ],
-  "intro_end": 10.5,
+  "intro_end": 11.39,
   "outro_start": 115.6,
   "scenes": [
     [
@@ -50,7 +50,8 @@
         ],
         "sticker": "stk_ham_2"
       }
-    ]
+    ],
+    "two_pages_min": 7
   },
   "promo": true,
   "preview": 2,
