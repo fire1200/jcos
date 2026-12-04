@@ -3,8 +3,8 @@
   "title": "논설문 탐정냥",
   "subtitle": "6학년 2학기 국어 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "논설문과 자료",
+    "속담과 고쳐 쓰기",
     "퀴즈"
   ],
   "intro_end": 9.0,
@@ -52,5 +52,6 @@
     ]
   },
   "promo": true,
-  "preview": 2
+  "preview": 2,
+  "panel": "math"
 }

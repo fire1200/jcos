@@ -3,8 +3,8 @@
   "title": "5학년 수학 한 바퀴",
   "subtitle": "5학년 2학기 수학 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "수의 범위와 분수",
+    "합동과 대칭 · 평균",
     "퀴즈"
   ],
   "intro_end": 9.0,
@@ -54,5 +54,6 @@
     ]
   },
   "promo": true,
-  "preview": 2
+  "preview": 2,
+  "panel": "math"
 }

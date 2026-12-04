@@ -3,8 +3,8 @@
   "title": "5학년 역사 한 바퀴",
   "subtitle": "5학년 2학기 사회 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "고조선부터 고려까지",
+    "조선과 광복",
     "퀴즈"
   ],
   "intro_end": 13.5,
@@ -52,5 +52,6 @@
     ]
   },
   "promo": true,
-  "preview": 2
+  "preview": 2,
+  "panel": "math"
 }

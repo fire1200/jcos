@@ -3,8 +3,8 @@
   "title": "근거 탐정냥",
   "subtitle": "5학년 2학기 국어 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "토의와 근거",
+    "기행문과 우리말",
     "퀴즈"
   ],
   "intro_end": 7.5,
@@ -52,5 +52,6 @@
     ]
   },
   "promo": true,
-  "preview": 2
+  "preview": 2,
+  "panel": "math"
 }

@@ -3,8 +3,8 @@
   "title": "6학년 사회 한 바퀴",
   "subtitle": "6학년 2학기 사회 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "세계와 우리 땅",
+    "통일과 지구촌",
     "퀴즈"
   ],
   "intro_end": 10.5,
@@ -53,5 +53,6 @@
     ]
   },
   "promo": true,
-  "preview": 2
+  "preview": 2,
+  "panel": "math"
 }

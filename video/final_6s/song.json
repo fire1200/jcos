@@ -3,8 +3,8 @@
   "title": "6학년 과학 한 바퀴",
   "subtitle": "6학년 2학기 과학 기말평가송",
   "timeline_years": [
-    "핵심 정리",
-    "한 번 더",
+    "전기와 계절",
+    "연소와 우리 몸",
     "퀴즈"
   ],
   "intro_end": 12.0,
@@ -53,5 +53,6 @@
     ]
   },
   "promo": true,
-  "preview": 2
+  "preview": 2,
+  "panel": "math"
 }
