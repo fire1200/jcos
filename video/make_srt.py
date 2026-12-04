@@ -30,8 +30,10 @@ for song in SONGS:
     if not os.path.exists(os.path.join(HERE, song, "timing.csv")):
         continue
     rows = list(csv.DictReader(open(os.path.join(HERE, song, "timing.csv"), encoding="utf-8-sig")))
+    from final_cards import preroll
+    off = preroll(song)   # 기말평가송: 맨 앞 핵심 미리보기만큼 뒤로
     path = os.path.join(OUT, song + ".srt")
     with open(path, "w", encoding="utf-8") as f:
         for i, r in enumerate(rows, 1):
-            f.write(f"{i}\n{ts(float(r['start']))} --> {ts(float(r['end']))}\n{frac_text(r['text'])}\n\n")
+            f.write(f"{i}\n{ts(float(r['start']) + off)} --> {ts(float(r['end']) + off)}\n{frac_text(r['text'])}\n\n")
     print(path, len(rows))

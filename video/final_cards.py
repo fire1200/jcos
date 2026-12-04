@@ -149,6 +149,25 @@ FINAL = {
 }
 
 
+def preroll(song, here=os.path.dirname(os.path.abspath(__file__))):
+    """완성 영상 맨 앞 "꼭 알아야 할 핵심" 미리보기 길이(초). 자막 · 쇼츠 시간을 이만큼 뒤로 민다.
+    render.py와 같은 규칙: 카드 한 장에 preview초, 카드 수는 퀴즈 뒤 가장 긴 반주 자리가 10초 이상이면 2장."""
+    sp = os.path.join(here, song, "song.json")
+    if not os.path.exists(sp):
+        return 0.0
+    j = json.load(open(sp, encoding="utf-8"))
+    pre, rc = float(j.get("preview", 0) or 0), j.get("recap") or {}
+    if not pre or not rc.get("pages"):
+        return 0.0
+    rows = sorted(csv.DictReader(open(os.path.join(here, song, "timing.csv"), encoding="utf-8-sig")), key=lambda r: float(r["start"]))
+    qi = max([i for i, r in enumerate(rows) if r["kind"] in ("quiz", "quizr")] or [0])
+    gaps = [float(rows[i + 1]["start"]) - float(rows[i]["end"]) - .4 for i in range(qi, len(rows) - 1)]
+    gaps.append(j["duration"] - max(float(r["end"]) for r in rows) - .2)
+    tail = max(gaps)
+    n = 0 if tail < 3 else min(len(rc["pages"]), 2 if tail >= 10 else 1)
+    return pre * n
+
+
 def rules():
     """math_panel.RULES 에 넣을 카드 목록 (곡마다)."""
     from math_panel import S, Q

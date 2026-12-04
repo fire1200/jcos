@@ -235,6 +235,9 @@ class Canvas:
 
 def main(key, src, out):
     era, qs = QUIZ[key]
+    from final_cards import preroll
+    off = preroll(key)   # 기말평가송: 완성 영상 맨 앞 핵심 미리보기만큼 뒤로
+    qs = [(q, a, t0 + off, t1 + off) for q, a, t0, t1 in qs]
     th = theme(key)
     cv = Canvas(era, th)
     preview = os.environ.get("PREVIEW")

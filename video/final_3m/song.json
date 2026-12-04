@@ -52,5 +52,6 @@
     ]
   },
   "promo": true,
-  "panel": "math"
+  "panel": "math",
+  "preview": 2
 }

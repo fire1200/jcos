@@ -969,15 +969,41 @@ def get_scene(i):
     return _SCENES[i]
 
 
-def frame(t):
+def base_frame(t):
     layer, alpha = shot_layer(t)
     if alpha >= 1:
-        img = layer
-    else:
-        img = scene_frame(t)
-        if alpha > 0:
-            img = img * (1 - alpha) + layer * alpha
-    return overlay(img, t)
+        return layer.copy()
+    img = scene_frame(t)
+    if alpha > 0:
+        img = img * (1 - alpha) + layer * alpha
+    return img
+
+
+def frame(t):
+    if t < 0:   # 노래 시작 전 "꼭 알아야 할 핵심" 미리보기 (영상 시간 -PRE ~ 0)
+        return preview_frame(t + preview_len())
+    return overlay(base_frame(t), t)
+
+
+# 노래 시작 전에 끝 정리 카드를 한 장에 PREVIEW초씩 먼저 보여 줌 (song.json "preview": 2 → 2장이면 4초)
+PREVIEW = float(CFG.get("preview", 0) or 0)
+
+
+def preview_len():
+    if not PREVIEW or os.environ.get("CLEAN") == "1":
+        return 0.0
+    return PREVIEW * len(recap_pages()[2])
+
+
+def preview_frame(t):
+    pages = recap_pages()[2]
+    n = len(pages)
+    i = min(n - 1, int(t / PREVIEW))
+    img = base_frame(0.0) * .55
+    a = ease((t - i * PREVIEW) / .35) * ease(((i + 1) * PREVIEW - t) / .3 if i < n - 1 else 1)
+    over(img, recap_image(i, pages[i], n), (W - RC_W) // 2, (H - RC_H) // 2 + 20, a)
+    draw_channel(img)
+    return (np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)
 
 
 def scene_frame(t):
@@ -1276,7 +1302,8 @@ def main():
             Image.fromarray(frame(t)).save(os.path.join(OUT, f"still_{t:06.1f}.png"))
             print("still", t)
         return
-    f0, f1 = int(a.start * FPS), int(a.end * FPS)
+    pre = preview_len() if a.start == 0 else 0.0
+    f0, f1 = int(a.start * FPS) - int(round(pre * FPS)), int(a.end * FPS)
     n = a.workers
     step = math.ceil((f1 - f0) / n)
     jobs = [(k, f0 + k * step, min(f1, f0 + (k + 1) * step)) for k in range(n)]
@@ -1288,7 +1315,9 @@ def main():
     final = os.path.join(OUT, a.name)
     subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                            "-ss", str(a.start), "-t", str(a.end - a.start), "-i", SONG,
-                           "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                           "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                           "-af", f"adelay={int(pre * 1000)}:all=1" if pre else "anull",
+                           "-c:a", "aac", "-b:a", "192k",
                            "-shortest", "-movflags", "+faststart", final])
     for s in segs:
         os.remove(s)
