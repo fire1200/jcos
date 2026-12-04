@@ -5,14 +5,14 @@ start,end,image,effect,motion
 10.330,14.760,f3k_02.png,none,in
 14.760,18.980,f3k_02.png,none,left
 18.980,23.330,f3k_03.png,none,right
-23.330,28.000,f3k_01.png,none,in
-28.000,32.470,f3k_01.png,none,left
+23.330,28.000,f3k_07.png,none,in
+28.000,32.470,f3k_07.png,none,left
 32.470,35.430,f3k_01.png,none,right
 35.430,41.150,f3k_01.png,none,in
 41.150,45.160,f3k_01.png,none,left
 45.160,50.350,f3k_01.png,none,right
-50.350,54.700,f3k_01.png,none,in
-54.700,59.060,f3k_01.png,none,left
+50.350,54.700,f3k_08.png,none,in
+54.700,59.060,f3k_09.png,none,left
 59.060,64.140,f3k_04.png,none,right
 64.140,66.970,f3k_04.png,none,in
 66.970,72.530,f3k_04.png,none,left
@@ -23,7 +23,7 @@ start,end,image,effect,motion
 81.680,87.110,f3k_05.png,none,in
 87.110,87.920,f3k_05.png,none,left
 87.920,91.460,f3k_06.png,none,right
-91.460,95.973,f3k_01.png,none,in
+91.460,95.973,f3k_09.png,none,in
 95.973,100.487,f3k_04.png,none,left
 100.487,105.000,f3k_05.png,none,right
 105.000,109.500,f3k_06.png,none,in

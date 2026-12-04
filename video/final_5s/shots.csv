@@ -5,7 +5,7 @@ start,end,image,effect,motion
 9.500,17.660,f5s_01.png,none,in
 17.660,25.890,f5s_02.png,none,left
 25.890,30.490,f5s_01.png,none,right
-30.490,34.780,f5s_03.png,none,in
+30.490,34.780,f5s_07.png,none,in
 34.780,43.500,f5s_03.png,none,left
 43.500,47.330,f5s_01.png,none,right
 47.330,51.730,f5s_01.png,none,in

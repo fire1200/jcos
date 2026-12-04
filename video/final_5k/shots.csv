@@ -10,8 +10,8 @@ start,end,image,effect,motion
 39.520,44.450,f5k_01.png,none,right
 44.450,48.400,f5k_01.png,none,in
 48.400,52.540,f5k_01.png,none,left
-52.540,57.590,f5k_01.png,none,right
-57.590,61.950,f5k_01.png,none,in
+52.540,57.590,f5k_07.png,none,right
+57.590,61.950,f5k_08.png,none,in
 61.950,66.140,f5k_03.png,none,left
 66.140,69.980,f5k_03.png,none,right
 69.980,74.210,f5k_05.png,none,in

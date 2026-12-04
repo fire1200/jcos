@@ -4,8 +4,8 @@ start,end,image,effect,motion
 4.580,10.520,f4s_01.png,none,right
 10.520,14.470,f4s_02.png,none,in
 14.470,18.530,f4s_02.png,none,left
-18.530,22.390,f4s_03.png,none,right
-22.390,25.500,f4s_03.png,none,in
+18.530,22.390,f4s_07.png,none,right
+22.390,25.500,f4s_07.png,none,in
 25.500,29.010,f4s_03.png,none,left
 29.010,31.220,f4s_01.png,none,right
 31.220,33.370,f4s_01.png,none,in

@@ -2,12 +2,12 @@ start,end,image,effect,motion
 0.000,2.490,f3m_01.png,none,in
 2.490,4.740,f3m_01.png,none,left
 4.740,9.490,f3m_01.png,none,right
-9.490,13.760,f3m_02.png,none,in
+9.490,13.760,f3m_07.png,none,in
 13.760,18.150,f3m_02.png,none,left
 18.150,22.490,f3m_03.png,none,right
-22.490,27.090,f3m_02.png,none,in
+22.490,27.090,f3m_08.png,none,in
 27.090,31.970,f3m_05.png,none,left
-31.970,36.460,f3m_01.png,none,right
+31.970,36.460,f3m_09.png,none,right
 36.460,39.980,f3m_01.png,none,in
 39.980,45.350,f3m_01.png,none,left
 45.350,49.160,f3m_01.png,none,right
