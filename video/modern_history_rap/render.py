@@ -1135,7 +1135,7 @@ def recap_pages():
     tail = t1 - t0
     if tail < 3:
         return t0, t1, []
-    return t0, t1, pages[:2] if tail >= 10 else pages[:1]
+    return t0, t1, pages[:2] if tail >= RECAP.get("two_pages_min", 10) else pages[:1]
 
 
 def recap_image(i, page, n):

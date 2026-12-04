@@ -7,7 +7,7 @@
     "속력과 산 염기",
     "퀴즈"
   ],
-  "intro_end": 12.0,
+  "intro_end": 9.5,
   "outro_start": 115.6,
   "scenes": [
     [
@@ -51,7 +51,8 @@
         ],
         "sticker": "stk_kid_2"
       }
-    ]
+    ],
+    "two_pages_min": 7
   },
   "promo": true,
   "preview": 2,
