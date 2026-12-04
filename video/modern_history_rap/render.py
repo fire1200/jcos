@@ -932,7 +932,8 @@ def draw_timeline(img, t, r):
             size -= 2
             lab = T.label(str(yv), FONT_BODY, size, "Black" if on else "Bold",
                           (255, 220, 140) if on else (240, 240, 248), shadow=6)
-        over(img, lab, int(x - lab.shape[1] / 2), y - 14 - (lab.shape[0] - 40), 1.0 if on else .8)
+        lx = min(max(int(x - lab.shape[1] / 2), 0), W - lab.shape[1])   # 긴 단원 이름이 화면 밖으로 잘리지 않게
+        over(img, lab, lx, y - 14 - (lab.shape[0] - 40), 1.0 if on else .8)
 
 
 def draw_title(img, t, t0, t1, y=380):
