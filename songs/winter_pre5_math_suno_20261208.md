@@ -89,8 +89,8 @@ fast rap, rushed, slow ballad, sad, dark, heavy metal, autotune, mumble, long in
 순서가 같으면 왼쪽부터 차례로! (왼쪽부터!)
 
 [Spoken, puppy voice]
-뭉치: 이십 빼기 삼 곱하기 사! 이십 빼기 삼은 십칠, 곱하기 사는 육십팔이다멍!
-솜이: 땡! 곱셈 먼저! 삼 곱하기 사는 십이, 이십 빼기 십이는 팔!
+뭉치: 십 더하기 이 곱하기 삼! 십 더하기 이는 십이, 곱하기 삼은 삼십육이다멍!
+솜이: 땡! 곱셈 먼저! 이 곱하기 삼은 육, 십 더하기 육은 십육!
 
 [Chorus]
 괄호 먼저, 곱셈 나눗셈 먼저!
