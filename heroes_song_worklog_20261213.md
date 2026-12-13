@@ -50,6 +50,7 @@
 | `songs/independence33_suno_20261213.md` | **Suno 음원 스크립트 (최종)** — Title · Style · Exclude · Lyrics |
 | `songs/independence33_images_20261213.md` | ChatGPT 그림 19장 스크립트 (`ind_01` ~ `ind_19`) |
 | `video/heroes_song/images/` | 받은 그림 19장 (git에는 안 올림) |
+| `video/youtube_upload_heroes_song.md` | 유튜브 업로드 정보 초안 — **「왜 33분만?」 설명 + 함께 기억할 독립운동가 목록** |
 
 ## 6. 받은 것과 확인 결과 (12/13)
 
