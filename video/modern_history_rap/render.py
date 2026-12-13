@@ -1257,6 +1257,83 @@ def draw_recap(img, t):
     return True
 
 
+# ---------------------------------------------------------------- 엔딩 크레딧 (영화처럼 이름이 아래에서 위로)
+# song.json "credits": {"start": 초, "end": 초(없으면 영상 끝), "title": "...", "sub": "...",
+#                       "groups": [{"head": "...", "names": ["...", ...]}, ...], "footer": ["...", ...], "per_row": 3}
+CREDITS = CFG.get("credits")
+_CRED = []
+
+
+def credits_span():
+    if not CREDITS:
+        return None
+    t1 = CREDITS.get("end", DURATION)
+    return CREDITS.get("start", t1 - 30), t1
+
+
+def _paste_rgba(canvas, lab, x, y):
+    h, w = lab.shape[:2]
+    c = canvas[y:y + h, x:x + w]
+    a, ca = lab[..., 3:4], c[..., 3:4]
+    na = a + ca * (1 - a)
+    c[..., :3] = (lab[..., :3] * a + c[..., :3] * ca * (1 - a)) / np.maximum(na, 1e-6)
+    c[..., 3:4] = na
+
+
+def credits_image():
+    if _CRED:
+        return _CRED[0]
+    CW = 1600
+    T = tx()
+    items = []   # (label, gap_before)
+    if CREDITS.get("title"):
+        items.append((T.label(CREDITS["title"], FONT_DISPLAY, 96, None, (255, 214, 64), shadow=12, maxw=CW - 120), 0))
+    if CREDITS.get("sub"):
+        items.append((T.label(CREDITS["sub"], FONT_BODY, 42, "Medium", (235, 235, 235), shadow=8, maxw=CW - 120), 10))
+    per = CREDITS.get("per_row", 3)
+    for g in CREDITS.get("groups", []):
+        items.append((T.label(g["head"], FONT_BODY, 44, "Bold", (255, 214, 64), shadow=8, maxw=CW - 120), 110))
+        names, pr = g.get("names", []), g.get("per_row", per)
+        for k in range(0, len(names), pr):
+            row = "    ·    ".join(names[k:k + pr])
+            items.append((T.label(row, FONT_BODY, 64, "Bold", (255, 255, 255), shadow=10, maxw=CW - 80), 4))
+    for j, f in enumerate(CREDITS.get("footer", [])):
+        items.append((T.label(f, FONT_BODY, 48 if j == 0 else 38, "Bold" if j == 0 else "Medium",
+                              (255, 255, 255) if j == 0 else (220, 220, 220), shadow=10, maxw=CW - 80), 150 if j == 0 else 10))
+    hc = sum(l.shape[0] + g for l, g in items) + 40
+    canvas = np.zeros((hc, CW, 4), np.float32)
+    y = 0
+    for l, g in items:
+        y += g
+        _paste_rgba(canvas, l, (CW - l.shape[1]) // 2, y)
+        y += l.shape[0] - 30   # label 위아래 여백(40) 일부 겹치기
+    canvas = canvas[:y + 60]
+    last = items[-1][0].shape[0] if items else 0
+    _CRED.append((canvas, last))
+    return _CRED[0]
+
+
+def credits_on(t):
+    sp = credits_span()
+    return bool(sp) and sp[0] <= t < sp[1]
+
+
+def draw_credits(img, t):
+    sp = credits_span()
+    if not sp or not (sp[0] <= t < sp[1]):
+        return
+    t0, t1 = sp
+    canvas, last = credits_image()
+    hold = min(4.0, (t1 - t0) * .2)
+    y0 = H                                    # 처음: 화면 아래 밖
+    y1 = int(H * .55) - canvas.shape[0] + last // 2   # 끝: 마지막 줄이 화면 가운데쯤에 멈춤
+    k = min(1.0, (t - t0) / max(.1, t1 - t0 - hold))
+    y = int(y0 + (y1 - y0) * k)
+    dim = ease((t - t0) / 1.0) * (ease((t1 - t) / .6) if t1 < DURATION - .1 else 1)
+    img *= 1 - .72 * dim
+    over(img, canvas, (W - canvas.shape[1]) // 2, y, dim)
+
+
 # CLEAN=1: 자막·연도 카드·연도 바 없이 그림만 (싱크 도구에서 쓸 미리보기용)
 CLEAN = os.environ.get("CLEAN") == "1"
 
@@ -1268,9 +1345,9 @@ def overlay(img, t):
     t_in, t_out = CFG["intro_end"], CFG["outro_start"]
     if t < t_in:
         draw_title(img, t, 0.2, t_in)
-    if t >= t_out:
+    if t >= t_out and not credits_on(t):
         draw_title(img, t, t_out + .4, DURATION + 5, y=440)
-    rc = recap_on(t)
+    rc = recap_on(t) or credits_on(t)
     if GEO and not rc:
         draw_map(img, t)
     if r and not rc:
@@ -1280,6 +1357,7 @@ def overlay(img, t):
     if t_in <= t < t_out and not rc:
         draw_timeline(img, t, r)
     draw_recap(img, t)
+    draw_credits(img, t)
     draw_promo(img, t)
     draw_channel(img)
     fade = min(1, t / .8, (DURATION - t) / 1.5)
