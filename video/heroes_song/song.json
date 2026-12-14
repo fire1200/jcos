@@ -29,8 +29,6 @@
   "gap_montage": 2.5,
   "split_long": 99,
   "promo": true,
-  "panel": "math",
-  "panel_fit": true,
   "end_clip": "assets/ending.mp4",
   "end_music": {
     "start": 209.5,
@@ -114,5 +112,7 @@
     "head_gap": 60,
     "after_clip": true,
     "length": 15
-  }
+  },
+  "card_style": "soft",
+  "cards_module": "heroes_cards"
 }

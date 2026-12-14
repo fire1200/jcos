@@ -1376,6 +1376,60 @@ def draw_credits(img, t):
     over(img, canvas, (W - canvas.shape[1]) // 2, y, dim)
 
 
+# ---------------------------------------------------------------- 부드러운 인물 이름표 (song.json "card_style": "soft")
+# 상자 없이 왼쪽을 살짝 어둡게 물들이고 번호 · 이름 · 사건을 얹음. 카드 내용: "cards_module"(예: heroes_cards)의 CARDS
+SOFT = CFG.get("card_style") == "soft"
+_SOFT_CARDS, _SOFT_IMG, _VIGN = {}, {}, []
+if SOFT:
+    sys.path.insert(0, os.path.dirname(HERE))
+    import importlib
+    _m = importlib.import_module(CFG.get("cards_module", "heroes_cards"))
+    _SOFT_CARDS = {k: ((" ".join(_m.N[n - 1] for n in nums)), who, items) for k, nums, who, items in _m.CARDS}
+
+
+def soft_card_image(key):
+    if key not in _SOFT_IMG:
+        T = tx()
+        nums, who, items = _SOFT_CARDS[key]
+        CW = 820
+        parts = []
+        if nums:
+            parts.append((T.label(nums, FONT_BODY, 54, "Medium", (255, 214, 140), shadow=10), 0))
+        parts.append((T.label(who.replace(" · ", " · "), FONT_SOFT, 112 if len(who) <= 5 else 88, None, (255, 255, 255), shadow=18,
+                              glow=((255, 210, 150), 26, .4), maxw=CW - 120), -4))
+        for j, it in enumerate(items):
+            parts.append((T.label(it, FONT_SOFT, 56 if j == 0 else 50, None,
+                                  (255, 226, 165) if j == 0 else (240, 236, 228), shadow=12, maxw=CW - 120), 8 if j == 0 else -16))
+        h = sum(l.shape[0] + g for l, g in parts)
+        c = np.zeros((h, CW, 4), np.float32)
+        y = 0
+        for l, g in parts:
+            y += g
+            _paste_rgba(c, l, 0, max(0, y))
+            y += l.shape[0] - 40
+        _SOFT_IMG[key] = c[:y + 60]
+    return _SOFT_IMG[key]
+
+
+def draw_soft_card(img, t, r):
+    key = (r or {}).get("event") or ""
+    if key not in _SOFT_CARDS:
+        return
+    same = [x for x in LINES if x.get("event") == key]
+    t0, t1 = min(x["start"] for x in same), max(x["end"] for x in same)   # 같은 사람이 이어지면 이름표를 그대로
+    a = ease((t - t0) / .5) * ease((t1 - t) / .35)
+    if a <= 0:
+        return
+    if not _VIGN:
+        x = np.linspace(0, 1, W, dtype=np.float32)
+        g = np.clip(1 - x / .42, 0, 1) ** 1.6 * .62
+        _VIGN.append(g[None, :, None])
+    img *= 1 - _VIGN[0] * a
+    card = soft_card_image(key)
+    rise = (1 - ease((t - t0) / .6)) * 24
+    over(img, card, 70, int(H * .40 - card.shape[0] / 2 + rise), a)
+
+
 # CLEAN=1: 자막·연도 카드·연도 바 없이 그림만 (싱크 도구에서 쓸 미리보기용)
 CLEAN = os.environ.get("CLEAN") == "1"
 
@@ -1393,7 +1447,9 @@ def overlay(img, t):
     if GEO and not rc:
         draw_map(img, t)
     if r and not rc:
-        if r["kind"] not in ("intro", "outro"):
+        if SOFT:
+            draw_soft_card(img, t, r)
+        elif r["kind"] not in ("intro", "outro"):
             draw_card(img, r, t)
         draw_subtitle(img, r, t)
     if t_in <= t < t_out and not rc:
