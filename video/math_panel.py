@@ -2259,3 +2259,7 @@ RULES["math_4f_formula"] = [
 # 기말평가송 낱말 카드 (final_cards.py)
 from final_cards import rules as _final_rules  # noqa: E402
 RULES.update(_final_rules())
+
+# 「나라를 되찾은 영웅들」 인물 카드 (heroes_cards.py)
+from heroes_cards import rules as _hero_rules  # noqa: E402
+RULES.update(_hero_rules())
