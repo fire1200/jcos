@@ -1541,8 +1541,8 @@ def main():
             n = 3
         ti = 3 if em else 2   # 크레딧 입력 번호
         amap = {0: 0, 1: 2 if em else 1, 2: ti}   # 구간 → 소리 입력 번호
-        fc = (f"[0:v]fps={FPS},setsar=1[v0];[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
-              f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},setsar=1[v1];")
+        fc = (f"[0:v]fps={FPS},setsar=1[v0];[1:v]scale={W}:{H}:force_original_aspect_ratio=increase,"
+              f"crop={W}:{H},fps={FPS},setsar=1[v1];")
         fc += "".join(f"[{amap[i]}:a]aformat=sample_rates=48000:channel_layouts=stereo"
                       + (",afade=t=in:d=1.5" if em and i == 1 and em.get("fade_in", True) else "") + f"[a{i}];" for i in range(n))
         if n == 3:
