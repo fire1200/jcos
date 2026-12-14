@@ -1338,7 +1338,7 @@ def credits_image():
         names, pr = g.get("names", []), g.get("per_row", per)
         for k in range(0, len(names), pr):
             row = "    ·    ".join(names[k:k + pr])
-            items.append((T.label(row, FONT_BODY, 64, "Bold", (255, 255, 255), shadow=10, maxw=CW - 80), 4))
+            items.append((T.label(row, FONT_BODY, CREDITS.get("name_size", 64), "Bold", (255, 255, 255), shadow=10, maxw=CW - 80), 4))
     for j, f in enumerate(CREDITS.get("footer", [])):
         items.append((T.label(f, FONT_BODY, 48 if j == 0 else 38, "Bold" if j == 0 else "Medium",
                               (255, 255, 255) if j == 0 else (220, 220, 220), shadow=10, maxw=CW - 80), 150 if j == 0 else 10))
