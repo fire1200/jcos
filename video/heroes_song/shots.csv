@@ -50,9 +50,9 @@ start,end,image,effect,motion
 172.500,177.000,ind_17.png,none,in
 177.000,181.000,ind_18.png,none,left
 181.000,184.500,ind_19.png,none,right
-184.500,192.000,ind_19.png,none,in
-192.000,195.500,ind_19.png,none,left
-195.500,199.000,ind_19.png,none,right
-199.000,202.000,ind_19.png,none,in
-202.000,207.500,ind_19.png,none,left
-207.500,209.500,ind_19.png,none,right
+184.500,192.000,ind_20.png,none,in
+192.000,195.500,ind_21.png,none,left
+195.500,199.000,ind_22.png,none,right
+199.000,202.000,ind_23.png,none,in
+202.000,207.500,ind_24.png,none,left
+207.500,209.500,ind_24.png,none,right
