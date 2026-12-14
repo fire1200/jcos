@@ -72,7 +72,9 @@
     "그리고 이름 없이 독립을 위해 애쓴 모든 분들",
     "더 많은 독립운동가 ▶ 국가보훈부 공훈전자사료관"
   ],
-  "_note": "영상 만들 때 song.json의 \"credits\"에 넣음. 노래 마지막 15초 (start = 영상 끝 - 15), 그 뒤에 assets/ending.mp4 (end_clip) 15초",
+  "_note": "영상 만들 때 song.json의 \"credits\"에 넣음. 순서: 노래 → assets/ending.mp4 (end_clip) 15초 → 크레딧 15초 (끝 영상 마지막 장면을 어둡게 깔고). 크레딧 배경 음악은 \"audio\": [노래 시작초, 끝초]로 반주 부분을 고르면 됨 (없으면 조용히)",
   "per_row": 4,
-  "head_gap": 60
+  "head_gap": 60,
+  "after_clip": true,
+  "length": 15
 }
