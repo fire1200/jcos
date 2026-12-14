@@ -1524,7 +1524,7 @@ def main():
         os.remove(s)
     os.remove(lst)
     clip = CFG.get("end_clip")   # song.json "end_clip": "assets/ending.mp4" → 노래 뒤에 그대로 이어 붙임 (그 영상의 소리 포함)
-    if clip and a.end >= DURATION - .01:
+    if clip and a.end >= DURATION - .01 and not CLEAN:   # 싱크용(CLEAN)에는 붙이지 않음
         clip = clip if os.path.isabs(clip) else os.path.join(SONG_DIR, clip)
         tmp = final + ".tmp.mp4"
         os.replace(final, tmp)
