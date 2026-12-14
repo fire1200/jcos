@@ -1273,6 +1273,12 @@ def credits_span():
     return CREDITS.get("start", t1 - 30), t1
 
 
+def clip_len(clip):
+    out = subprocess.run([ffmpeg(), "-i", clip], capture_output=True, text=True).stderr
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", out)
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 15.0
+
+
 def render_credits_tail(clip, path):
     """끝 영상의 마지막 장면을 어둡게 깔고 크레딧을 올림. 소리: credits "audio": [노래 시작초, 끝초] (없으면 조용히)."""
     t0, t1 = credits_span()
@@ -1282,10 +1288,18 @@ def render_credits_tail(clip, path):
     bg = np.asarray(Image.open(still).convert("RGB").resize((W, H), Image.LANCZOS), np.float32) / 255
     os.remove(still)
     au = CREDITS.get("audio")
-    ain = ["-ss", str(au[0]), "-t", str(L), "-i", SONG] if au else ["-f", "lavfi", "-t", str(L), "-i", "anullsrc=r=48000:cl=stereo"]
+    em = CFG.get("end_music")   # 끝 영상 + 크레딧에 이어지는 음악: {"file": "assets/inst.mp3"(없으면 노래), "start": 초}
+    if em:
+        src = em.get("file")
+        src = (src if os.path.isabs(src) else os.path.join(SONG_DIR, src)) if src else SONG
+        ain = ["-ss", str(em.get("start", 0) + clip_len(clip)), "-t", str(L), "-i", src]
+    elif au:
+        ain = ["-ss", str(au[0]), "-t", str(L), "-i", SONG]
+    else:
+        ain = ["-f", "lavfi", "-t", str(L), "-i", "anullsrc=r=48000:cl=stereo"]
     p = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-"] + ain +
-                         ["-map", "0:v", "-map", "1:a", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=1,afade=t=out:st={L - 2.5}:d=2.5",
+                         ["-map", "0:v", "-map", "1:a", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,{'' if em else 'afade=t=in:d=1,'}afade=t=out:st={L - 2.5}:d=2.5",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                           "-shortest", path], stdin=subprocess.PIPE)
     for fi in range(int(L * FPS)):
@@ -1457,16 +1471,24 @@ def main():
         tmp = final + ".tmp.mp4"
         os.replace(final, tmp)
         ins, n = ["-i", tmp, "-i", clip], 2
+        em = CFG.get("end_music")
+        if em:   # 끝 영상의 원래 소리(목소리)는 빼고 음악으로
+            src = em.get("file")
+            src = (src if os.path.isabs(src) else os.path.join(SONG_DIR, src)) if src else SONG
+            ins += ["-ss", str(em.get("start", 0)), "-t", str(clip_len(clip)), "-i", src]
         if CREDITS and CREDITS.get("after_clip"):
             tail = final + ".credits.mp4"
             render_credits_tail(clip, tail)
             ins += ["-i", tail]
             n = 3
+        ti = 3 if em else 2   # 크레딧 입력 번호
+        amap = {0: 0, 1: 2 if em else 1, 2: ti}   # 구간 → 소리 입력 번호
         fc = (f"[0:v]fps={FPS},setsar=1[v0];[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
               f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},setsar=1[v1];")
-        fc += "".join(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo[a{i}];" for i in range(n))
+        fc += "".join(f"[{amap[i]}:a]aformat=sample_rates=48000:channel_layouts=stereo"
+                      + (",afade=t=in:d=1.5" if em and i == 1 else "") + f"[a{i}];" for i in range(n))
         if n == 3:
-            fc += f"[2:v]fps={FPS},setsar=1[v2];"
+            fc += f"[{ti}:v]fps={FPS},setsar=1[v2];"
         fc += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
         subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error"] + ins + ["-filter_complex", fc,
                                "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
