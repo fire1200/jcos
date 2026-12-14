@@ -1267,8 +1267,36 @@ _CRED = []
 def credits_span():
     if not CREDITS:
         return None
+    if CREDITS.get("after_clip"):   # 끝 영상(end_clip) 뒤에 따로 붙는 크레딧: 노래 시간 밖 (DURATION ~ DURATION + length)
+        return DURATION, DURATION + CREDITS.get("length", 15)
     t1 = CREDITS.get("end", DURATION)
     return CREDITS.get("start", t1 - 30), t1
+
+
+def render_credits_tail(clip, path):
+    """끝 영상의 마지막 장면을 어둡게 깔고 크레딧을 올림. 소리: credits "audio": [노래 시작초, 끝초] (없으면 조용히)."""
+    t0, t1 = credits_span()
+    L = t1 - t0
+    still = path + ".bg.png"
+    subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error", "-sseof", "-0.1", "-i", clip, "-frames:v", "1", still])
+    bg = np.asarray(Image.open(still).convert("RGB").resize((W, H), Image.LANCZOS), np.float32) / 255
+    os.remove(still)
+    au = CREDITS.get("audio")
+    ain = ["-ss", str(au[0]), "-t", str(L), "-i", SONG] if au else ["-f", "lavfi", "-t", str(L), "-i", "anullsrc=r=48000:cl=stereo"]
+    p = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                          "-r", str(FPS), "-i", "-"] + ain +
+                         ["-map", "0:v", "-map", "1:a", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=1,afade=t=out:st={L - 2.5}:d=2.5",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                          "-shortest", path], stdin=subprocess.PIPE)
+    for fi in range(int(L * FPS)):
+        t = t0 + fi / FPS
+        img = bg.copy()
+        draw_credits(img, t)
+        draw_channel(img)
+        img *= min(1, (t1 - t) / 1.5)
+        p.stdin.write((np.clip(img, 0, 1) * 255 + .5).astype(np.uint8).tobytes())
+    p.stdin.close()
+    p.wait()
 
 
 def _paste_rgba(canvas, lab, x, y):
@@ -1428,16 +1456,25 @@ def main():
         clip = clip if os.path.isabs(clip) else os.path.join(SONG_DIR, clip)
         tmp = final + ".tmp.mp4"
         os.replace(final, tmp)
-        subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error", "-i", tmp, "-i", clip, "-filter_complex",
-                               f"[0:v]fps={FPS},setsar=1[v0];[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
-                               f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},setsar=1[v1];"
-                               "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[a0];"
-                               "[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a1];"
-                               "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+        ins, n = ["-i", tmp, "-i", clip], 2
+        if CREDITS and CREDITS.get("after_clip"):
+            tail = final + ".credits.mp4"
+            render_credits_tail(clip, tail)
+            ins += ["-i", tail]
+            n = 3
+        fc = (f"[0:v]fps={FPS},setsar=1[v0];[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
+              f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},setsar=1[v1];")
+        fc += "".join(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo[a{i}];" for i in range(n))
+        if n == 3:
+            fc += f"[2:v]fps={FPS},setsar=1[v2];"
+        fc += "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]"
+        subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error"] + ins + ["-filter_complex", fc,
                                "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                                "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
         os.remove(tmp)
-        print("end clip added", clip)
+        if n == 3:
+            os.remove(tail)
+        print("end clip added", clip, "+ credits" if n == 3 else "")
     print("done", final)
 
 
