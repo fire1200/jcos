@@ -1292,7 +1292,7 @@ def credits_image():
         items.append((T.label(CREDITS["sub"], FONT_BODY, 42, "Medium", (235, 235, 235), shadow=8, maxw=CW - 120), 10))
     per = CREDITS.get("per_row", 3)
     for g in CREDITS.get("groups", []):
-        items.append((T.label(g["head"], FONT_BODY, 44, "Bold", (255, 214, 64), shadow=8, maxw=CW - 120), 110))
+        items.append((T.label(g["head"], FONT_BODY, 44, "Bold", (255, 214, 64), shadow=8, maxw=CW - 120), CREDITS.get("head_gap", 110)))
         names, pr = g.get("names", []), g.get("per_row", per)
         for k in range(0, len(names), pr):
             row = "    ·    ".join(names[k:k + pr])
@@ -1423,6 +1423,21 @@ def main():
     for s in segs:
         os.remove(s)
     os.remove(lst)
+    clip = CFG.get("end_clip")   # song.json "end_clip": "assets/ending.mp4" → 노래 뒤에 그대로 이어 붙임 (그 영상의 소리 포함)
+    if clip and a.end >= DURATION - .01:
+        clip = clip if os.path.isabs(clip) else os.path.join(SONG_DIR, clip)
+        tmp = final + ".tmp.mp4"
+        os.replace(final, tmp)
+        subprocess.check_call([ffmpeg(), "-y", "-loglevel", "error", "-i", tmp, "-i", clip, "-filter_complex",
+                               f"[0:v]fps={FPS},setsar=1[v0];[1:v]scale={W}:{H}:force_original_aspect_ratio=decrease,"
+                               f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS},setsar=1[v1];"
+                               "[0:a]aformat=sample_rates=48000:channel_layouts=stereo[a0];"
+                               "[1:a]aformat=sample_rates=48000:channel_layouts=stereo[a1];"
+                               "[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]",
+                               "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final])
+        os.remove(tmp)
+        print("end clip added", clip)
     print("done", final)
 
 
