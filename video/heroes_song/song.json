@@ -28,7 +28,7 @@
   ],
   "gap_montage": 2.5,
   "split_long": 99,
-  "promo": true,
+  "promo": false,
   "end_clip": "assets/ending.mp4",
   "end_music": {
     "start": 211.3,
