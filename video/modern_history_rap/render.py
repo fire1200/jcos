@@ -1395,11 +1395,13 @@ def soft_card_image(key):
         parts = []
         if nums:
             parts.append((T.label(nums, FONT_BODY, 54, "Medium", (255, 214, 140), shadow=10), 0))
-        parts.append((T.label(who.replace(" · ", " · "), FONT_SOFT, 112 if len(who) <= 5 else 88, None, (255, 255, 255), shadow=18,
-                              glow=((255, 210, 150), 26, .4), maxw=CW - 120), -4))
+        MW = CFG.get("soft_maxw", 540)   # 그림의 빈 왼쪽 자리 안에 들어가게
+        for k, nm in enumerate(who.split(" · ")):   # 두 분이면 이름을 두 줄로
+            parts.append((T.label(nm, FONT_SOFT, 100, None, (255, 255, 255), shadow=18,
+                                  glow=((255, 210, 150), 26, .4), maxw=MW), -4 if k == 0 else -34))
         for j, it in enumerate(items):
-            parts.append((T.label(it, FONT_SOFT, 56 if j == 0 else 50, None,
-                                  (255, 226, 165) if j == 0 else (240, 236, 228), shadow=12, maxw=CW - 120), 8 if j == 0 else -16))
+            parts.append((T.label(it, FONT_SOFT, 50 if j == 0 else 44, None,
+                                  (255, 226, 165) if j == 0 else (240, 236, 228), shadow=12, maxw=MW), 8 if j == 0 else -18))
         h = sum(l.shape[0] + g for l, g in parts)
         c = np.zeros((h, CW, 4), np.float32)
         y = 0
