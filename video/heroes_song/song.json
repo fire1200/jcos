@@ -21,10 +21,10 @@
   "fill_gaps": true,
   "layout": "science",
   "intro_shots": [
-    "ind_01"
+    "C1_1"
   ],
   "outro_shots": [
-    "ind_24"
+    "C5_4"
   ],
   "gap_montage": 2.5,
   "split_long": 99,
