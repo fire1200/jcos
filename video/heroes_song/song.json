@@ -1,5 +1,5 @@
 {
-  "duration": 209.5,
+  "duration": 211.3,
   "title": "나라를 되찾은 영웅들",
   "subtitle": "독립운동가 33명 · 사건과 인물 노래",
   "timeline_years": [
@@ -8,8 +8,8 @@
     "무장 투쟁과 1920년대",
     "광복을 향해"
   ],
-  "intro_end": 18.0,
-  "outro_start": 208.0,
+  "intro_end": 20.0,
+  "outro_start": 999,
   "scenes": [
     [
       0,
@@ -31,7 +31,7 @@
   "promo": true,
   "end_clip": "assets/ending.mp4",
   "end_music": {
-    "start": 209.5,
+    "start": 211.3,
     "fade_in": false
   },
   "credits": {
@@ -144,7 +144,7 @@
     "per_row": 5,
     "head_gap": 56,
     "after_clip": true,
-    "length": 18,
+    "length": 16,
     "name_size": 56
   },
   "card_style": "soft",

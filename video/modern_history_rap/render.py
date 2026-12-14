@@ -1299,9 +1299,9 @@ def render_credits_tail(clip, path):
         ain = ["-f", "lavfi", "-t", str(L), "-i", "anullsrc=r=48000:cl=stereo"]
     p = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-"] + ain +
-                         ["-map", "0:v", "-map", "1:a", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,{'' if em else 'afade=t=in:d=1,'}afade=t=out:st={L - 2.5}:d=2.5",
+                         ["-map", "0:v", "-map", "1:a", "-af", f"aformat=sample_rates=48000:channel_layouts=stereo,apad,{'' if em else 'afade=t=in:d=1,'}afade=t=out:st={L - 2.5}:d=2.5",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-                          "-shortest", path], stdin=subprocess.PIPE)
+                          "-t", str(L), path], stdin=subprocess.PIPE)
     for fi in range(int(L * FPS)):
         t = t0 + fi / FPS
         img = bg.copy()
