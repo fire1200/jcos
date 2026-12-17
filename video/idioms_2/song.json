@@ -1,0 +1,33 @@
+{
+ "duration": 164.04,
+ "title": "동물이 나오는 사자성어",
+ "subtitle": "사자가 알려 주는 사자성어 2편",
+ "timeline_years": [
+  "1~5번 사자성어",
+  "6~10번 사자성어",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "I2_01"
+ ],
+ "outro_shots": [
+  "I2_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "idioms2_cards"
+}

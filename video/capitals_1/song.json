@@ -1,0 +1,33 @@
+{
+ "duration": 149.64,
+ "title": "아시아 나라와 수도",
+ "subtitle": "지구 한 바퀴 냥냥 여행 수도 편 1",
+ "timeline_years": [
+  "1~5번 나라",
+  "6~10번 나라",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "W1_01"
+ ],
+ "outro_shots": [
+  "W1_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "capitals1_cards"
+}

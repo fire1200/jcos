@@ -1400,7 +1400,9 @@ def soft_card_image(key):
             parts.append((T.label(nm, FONT_SOFT, 100, None, (255, 255, 255), shadow=18,
                                   glow=((255, 210, 150), 26, .4), maxw=MW), -4 if k == 0 else -34))
         for j, it in enumerate(items):
-            parts.append((T.label(it, FONT_SOFT, 50 if j == 0 else 44, None,
+            # 고운돋움에는 한자가 없어 한자가 든 줄은 본문 글꼴로 (사자성어 카드)
+            fnt = FONT_BODY if any("\u4e00" <= ch <= "\u9fff" for ch in it) else FONT_SOFT
+            parts.append((T.label(it, fnt, 50 if j == 0 else 44, None,
                                   (255, 226, 165) if j == 0 else (240, 236, 228), shadow=12, maxw=MW), 8 if j == 0 else -18))
         h = sum(l.shape[0] + g for l, g in parts)
         c = np.zeros((h, CW, 4), np.float32)

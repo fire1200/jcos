@@ -1,0 +1,33 @@
+{
+ "duration": 148.8,
+ "title": "유럽 나라와 수도",
+ "subtitle": "지구 한 바퀴 냥냥 여행 수도 편 2",
+ "timeline_years": [
+  "1~5번 나라",
+  "6~10번 나라",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "W2_01"
+ ],
+ "outro_shots": [
+  "W2_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "capitals2_cards"
+}
