@@ -104,27 +104,27 @@ def lyric_html(lines):
 def day_block(day, title, vid, lines, bank, qs):
     q = "".join(f'<div class="qq"><span class="n">{i}</span><span class="t">{t}</span><span class="a"></span></div>' for i, (t, a) in enumerate(qs, 1))
     return f"""<div class="day">
-<div class="dayh"><span class="dayn">{day}</span><span class="dayt"><a href="{YT}{vid}">{title}</a></span></div>
-<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 {bank}</span></div>
+<div class="dayh"><span class="dayn">{day}</span><span class="dayt">{f'<a href="{YT}{vid}">{title}</a>' if vid else title + ' <span class="tag new">새 영상</span>'}</span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 {'<span class="bank">보기 없이 혼자 채워 봐요</span>' if not bank else f'<span class="bank">보기 {bank}</span>'}</div>
 <div class="lyric">{lyric_html(lines)}</div>
 <div class="step">② 문제를 풀어요</div>{q}</div>"""
 
 
-def week1_pages(grade, theme, days):
+def week_pages(grade, theme, days, wk=1, next_note="다음 주(2주차)부터는 새 학년 1학기 노래를 미리 들어요. 2주차 학습지는 블로그에 올라와요."):
     d1, d2, d3 = days
-    head = f"""<div class="band">겨울방학 4주 코스 · 1주차 학습지 · {theme}</div>
-<h1><em>{grade}</em> 1주차 학습지</h1>"""
+    head = f"""<div class="band">겨울방학 4주 코스 · {wk}주차 학습지 · {theme}</div>
+<h1><em>{grade}</em> {wk}주차 학습지</h1>"""
     p1 = f"""<section class="page">{head}
 <p class="lead">그날 영상을 본 뒤 그날 칸만 풀어요. 한 칸에 5분이면 충분해요.</p>
 {day_block(*d1[:3], d1[3], d1[5], d1[6])}{day_block(*d2[:3], d2[3], d2[5], d2[6])}
 {foot('학습지 정답은 3쪽(부모님용)에 있어요 · 영상 제목을 누르면 유튜브가 열려요.')}</section>"""
-    p2 = f"""<section class="page"><div class="band">겨울방학 4주 코스 · 1주차 학습지 · {theme}</div>
+    p2 = f"""<section class="page"><div class="band">겨울방학 4주 코스 · {wk}주차 학습지 · {theme}</div>
 {day_block(*d3[:3], d3[3], d3[5], d3[6])}
 <div class="weekly"><b>이번 주 한 줄 점검</b><br>
 가장 쉬웠던 노래: <span class="blank" style="min-width:60mm"></span><br>
 다시 듣고 싶은 노래: <span class="blank" style="min-width:60mm"></span><br>
 <b>부모님 확인</b> &nbsp; <span class="box"></span>월 &nbsp; <span class="box"></span>수 &nbsp; <span class="box"></span>금 &nbsp;&nbsp; 한마디: <span class="blank" style="min-width:55mm"></span></div>
-<p class="lead" style="margin-top:4mm">다음 주(2주차)부터는 새 학년 1학기 노래를 미리 들어요. 2주차 학습지는 블로그에 올라와요.</p>
+<p class="lead" style="margin-top:4mm">{next_note}</p>
 {foot('2022 개정 교육과정 기준 · 문제는 영상 속 노래 가사에서만 냈어요.')}</section>"""
     rows = []
     for day, title, vid, lines, blanks, bank, qs in days:
@@ -133,20 +133,23 @@ def week1_pages(grade, theme, days):
         for i, (t, a) in enumerate(qs, 1):
             rows.append(f'<tr><td>문제 {i}</td><td><b>{a}</b></td></tr>')
     p3 = f"""<section class="page key"><div class="band">정답 (부모님용)</div>
-<h1><em>{grade}</em> 1주차 정답</h1>
+<h1><em>{grade}</em> {wk}주차 정답</h1>
 <p class="lead">틀린 칸이 있으면 그 요일 영상을 한 번 더 보고 다시 풀게 해 주세요.</p>
 <table>{''.join(rows)}</table>
-{foot('겨울방학 4주 코스 · 1주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.')}</section>"""
+{foot(f'겨울방학 4주 코스 · {wk}주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.')}</section>"""
     return p1 + p2 + p3
 
 
-jobs = []
-for grade, (theme, raw) in WEEK1.items():
-    days = [(d, t, v, lines, blanks, bank, qs) for d, t, v, lines, blanks, bank, qs in raw]
-    # day_block 인자 순서: day, title, vid, lines, bank, qs
-    name = f"학습지_{grade.replace(' ', '')}_1주차"
-    p = os.path.join(OUT, name + ".html")
-    open(p, "w").write(html(week1_pages(grade, theme, days), name).replace("</style>", EXTRA_CSS + "</style>"))
-    jobs.append(p)
-print_pdfs(jobs)
-print("\n".join(j.replace(".html", ".pdf") for j in jobs))
+def build(weeks, wk, next_note):
+    jobs = []
+    for grade, (theme, raw) in weeks.items():
+        name = f"학습지_{grade.replace(' ', '')}_{wk}주차"
+        p = os.path.join(OUT, name + ".html")
+        open(p, "w").write(html(week_pages(grade, theme, raw, wk, next_note), name).replace("</style>", EXTRA_CSS + "</style>"))
+        jobs.append(p)
+    print_pdfs(jobs)
+    print("\n".join(j.replace(".html", ".pdf") for j in jobs))
+
+
+if __name__ == "__main__":
+    build(WEEK1, 1, "다음 주(2주차)부터는 새 학년 1학기 노래를 미리 들어요. 2주차 학습지는 블로그에 올라와요.")
