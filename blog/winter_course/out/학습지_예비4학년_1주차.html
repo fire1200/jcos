@@ -1,0 +1,78 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_예비4학년_1주차</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+</style></head><body><section class="page"><div class="band">겨울방학 4주 코스 · 1주차 학습지 · 3학년 2학기 점검</div>
+<h1><em>예비 4학년</em> 1주차 학습지</h1>
+<p class="lead">그날 영상을 본 뒤 그날 칸만 풀어요. 한 칸에 5분이면 충분해요.</p>
+<div class="day">
+<div class="dayh"><span class="dayn">월</span><span class="dayt"><a href="https://youtu.be/vsCCeUefj7c">3학년 2학기 수학 기말평가 노래</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 천 · 두 배 · 작아야 해</span></div>
+<div class="lyric"><div>♪ 원의 중심을 지나는 지름, 반지름의 <span class="blank"></span>!</div><div>♪ 나머지는 나누는 수보다 <span class="blank"></span>!</div><div>♪ 일 리터는 <span class="blank"></span> 밀리리터!</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">반지름이 7 cm인 원의 지름은 몇 cm일까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">23 ÷ 4의 몫과 나머지를 쓰세요.</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">15의 <span class="frac"><span>1</span><span>3</span></span>은 얼마일까요?</span><span class="a"></span></div></div><div class="day">
+<div class="dayh"><span class="dayn">수</span><span class="dayt"><a href="https://youtu.be/J7YxfwKdf6o">3학년 2학기 공식송 (천, 천, 천)</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 1000</span></div>
+<div class="lyric"><div>♪ 1 L는 <span class="blank"></span> mL!</div><div>♪ 1 kg은 <span class="blank"></span> g!</div><div>♪ 1 t은 <span class="blank"></span> kg!</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t"><span class="frac"><span>9</span><span>7</span></span>은 진분수일까요, 가분수일까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">2 kg 400 g은 몇 g일까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">나눗셈을 확인할 때: 나누는 수 × 몫 + □ = 나누어지는 수. □는?</span><span class="a"></span></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>학습지 정답은 3쪽(부모님용)에 있어요 · 영상 제목을 누르면 유튜브가 열려요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page"><div class="band">겨울방학 4주 코스 · 1주차 학습지 · 3학년 2학기 점검</div>
+<div class="day">
+<div class="dayh"><span class="dayn">금</span><span class="dayt"><a href="https://youtu.be/wOag-VHWPL4">3학년 2학기 과학 기말평가 노래</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 기체 · 고체 · 액체</span></div>
+<div class="lyric"><div>♪ 모양도 부피도 그대로 <span class="blank"></span>!</div><div>♪ 모양은 바뀌고 부피는 그대로 <span class="blank"></span>!</div><div>♪ 모양도 부피도 바뀌는 <span class="blank"></span>!</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">바위가 부서져 흙이 되는 것을 무엇이라고 할까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">강의 하류에 있는 돌은 어떤 모양일까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">사막여우의 큰 귀는 어떤 일을 할까요?</span><span class="a"></span></div></div>
+<div class="weekly"><b>이번 주 한 줄 점검</b><br>
+가장 쉬웠던 노래: <span class="blank" style="min-width:60mm"></span><br>
+다시 듣고 싶은 노래: <span class="blank" style="min-width:60mm"></span><br>
+<b>부모님 확인</b> &nbsp; <span class="box"></span>월 &nbsp; <span class="box"></span>수 &nbsp; <span class="box"></span>금 &nbsp;&nbsp; 한마디: <span class="blank" style="min-width:55mm"></span></div>
+<p class="lead" style="margin-top:4mm">다음 주(2주차)부터는 새 학년 1학기 노래를 미리 들어요. 2주차 학습지는 블로그에 올라와요.</p>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>2022 개정 교육과정 기준 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답 (부모님용)</div>
+<h1><em>예비 4학년</em> 1주차 정답</h1>
+<p class="lead">틀린 칸이 있으면 그 요일 영상을 한 번 더 보고 다시 풀게 해 주세요.</p>
+<table><tr><td class="wk" colspan="2">월요일 · 3학년 2학기 수학 기말평가 노래</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>두 배, 작아야 해, 천</b></td></tr><tr><td>문제 1</td><td><b>14 cm</b></td></tr><tr><td>문제 2</td><td><b>몫 5, 나머지 3</b></td></tr><tr><td>문제 3</td><td><b>5</b></td></tr><tr><td class="wk" colspan="2">수요일 · 3학년 2학기 공식송 (천, 천, 천)</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>1000, 1000, 1000</b></td></tr><tr><td>문제 1</td><td><b>가분수 (분자가 분모보다 큼)</b></td></tr><tr><td>문제 2</td><td><b>2400 g</b></td></tr><tr><td>문제 3</td><td><b>나머지</b></td></tr><tr><td class="wk" colspan="2">금요일 · 3학년 2학기 과학 기말평가 노래</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>고체, 액체, 기체</b></td></tr><tr><td>문제 1</td><td><b>풍화</b></td></tr><tr><td>문제 2</td><td><b>작고 둥글다</b></td></tr><tr><td>문제 3</td><td><b>몸의 열을 내보낸다</b></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>겨울방학 4주 코스 · 1주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>
