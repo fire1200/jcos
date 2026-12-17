@@ -40,7 +40,7 @@ h1 em {{ font-style:normal; color: var(--accent); }}
 .parent b {{ font-family: Noto, sans-serif; }}
 table {{ width:100%; border-collapse:collapse; font-size:10pt; }}
 a {{ color: inherit; text-decoration: none; }}
-th {{ font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }}
+th {{ white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }}
 td {{ padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }}
 .wk {{ font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }}
 .box {{ display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }}
