@@ -219,15 +219,16 @@ def diag_pages(grade, qs):
     return p1 + p2
 
 
-jobs = []
-for grade, d in COURSE_A.items():
-    name = f"계획표_{grade.replace(' ', '')}_겨울방학4주코스"
-    p = os.path.join(OUT, name + ".html")
-    open(p, "w").write(html(plan_page(grade, d), name)); jobs.append(p)
-for grade, qs in COURSE_B.items():
-    name = f"진단지_{grade}2학기_구멍찾기"
-    p = os.path.join(OUT, name + ".html")
-    open(p, "w").write(html(diag_pages(grade, qs), name)); jobs.append(p)
+if __name__ == "__main__":
+    jobs = []
+    for grade, d in COURSE_A.items():
+        name = f"계획표_{grade.replace(' ', '')}_겨울방학4주코스"
+        p = os.path.join(OUT, name + ".html")
+        open(p, "w").write(html(plan_page(grade, d), name)); jobs.append(p)
+    for grade, qs in COURSE_B.items():
+        name = f"진단지_{grade}2학기_구멍찾기"
+        p = os.path.join(OUT, name + ".html")
+        open(p, "w").write(html(diag_pages(grade, qs), name)); jobs.append(p)
 
-print_pdfs(jobs)
-print("\n".join(j.replace(".html", ".pdf") for j in jobs))
+    print_pdfs(jobs)
+    print("\n".join(j.replace(".html", ".pdf") for j in jobs))
