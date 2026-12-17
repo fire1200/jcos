@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_예비4학년_4주차</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+</style></head><body><section class="page"><div class="band">겨울방학 4주 코스 · 4주차 학습지 · 정리</div>
+<h1><em>예비 4학년</em> 4주차 학습지</h1>
+<p class="lead">그날 영상을 본 뒤 그날 칸만 풀어요. 한 칸에 5분이면 충분해요.</p>
+<div class="day">
+<div class="dayh"><span class="dayn">월</span><span class="dayt"><a href="https://youtu.be/X55h1q-DjZo">4학년 1학기 과학송 (하) · 2회차 따라 부르기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 증발 · 혼합물 · 거름</span></div><div class="lyric"><div>♪ 여러 물질이 섞인 것은 <span class="blank"></span></div><div>♪ 거름종이와 깔때기로 모래를 걸러, <span class="blank"></span></div><div>♪ 걸러진 소금물을 가열해 물을 날리면 <span class="blank"></span></div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">콩, 팥, 좁쌀처럼 알갱이 크기가 다른 것을 분리하는 도구는?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">철 구슬과 플라스틱 구슬을 분리하려면 무엇을 쓸까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">바닷물을 증발시켜 소금을 얻는 곳은?</span><span class="a"></span></div></div><div class="day">
+<div class="dayh"><span class="dayn">수</span><span class="dayt"><a href="https://youtu.be/hTgwqHE0Moc">4학년 1학기 공식송 · 3회차 혼자 불러 보기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 없이 혼자 채워 봐요</span></div><div class="lyric"><div>♪ 직각은 <span class="blank"></span>도!</div><div>♪ 만이 만 개면 <span class="blank"></span>!</div><div>♪ 밀면 모양은 <span class="blank"></span>!</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">삼각형의 두 각이 35°, 85°이면 나머지 한 각은?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">사각형의 세 각이 80°, 100°, 70°이면 나머지 한 각은?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">억이 만 개 모이면 무엇일까요?</span><span class="a"></span></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>학습지 정답은 3쪽(부모님용)에 있어요 · 영상 제목을 누르면 유튜브가 열려요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page"><div class="band">겨울방학 4주 코스 · 4주차 학습지 · 정리</div>
+<div class="day">
+<div class="dayh"><span class="dayn">금</span><span class="dayt">4주 총정리 테스트</span></div>
+
+<div class="step">4주 동안 배운 노래로 10문제!</div><div class="qq"><span class="n">1</span><span class="t">사각형 네 각의 크기를 모두 더하면?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">직각보다 크고 180°보다 작은 각은?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">1000이 10개 모이면?</span><span class="a"></span></div><div class="qq"><span class="n">4</span><span class="t">155 ÷ 31의 몫과 나머지를 쓰세요.</span><span class="a"></span></div><div class="qq"><span class="n">5</span><span class="t">나눗셈 어림에서 곱한 값이 나누어지는 수보다 크면 몫을 어떻게 할까요?</span><span class="a"></span></div><div class="qq"><span class="n">6</span><span class="t">지층에서 먼저 쌓인 층은 위층과 아래층 중 어느 것일까요?</span><span class="a"></span></div><div class="qq"><span class="n">7</span><span class="t">생물의 몸체와 흔적이 암석에 남은 것은?</span><span class="a"></span></div><div class="qq"><span class="n">8</span><span class="t">씨가 싹 틀 때 가장 먼저 나오는 것은?</span><span class="a"></span></div><div class="qq"><span class="n">9</span><span class="t">용수철에 매단 물체의 무게가 두 배가 되면 늘어난 길이는?</span><span class="a"></span></div><div class="qq"><span class="n">10</span><span class="t">여러 물질이 섞여도 각 물질의 성질은 어떻게 될까요?</span><span class="a"></span></div></div>
+<div class="weekly"><b>이번 주 한 줄 점검</b><br>
+가장 쉬웠던 노래: <span class="blank" style="min-width:60mm"></span><br>
+다시 듣고 싶은 노래: <span class="blank" style="min-width:60mm"></span><br>
+<b>부모님 확인</b> &nbsp; <span class="box"></span>월 &nbsp; <span class="box"></span>수 &nbsp; <span class="box"></span>금 &nbsp;&nbsp; 한마디: <span class="blank" style="min-width:55mm"></span></div>
+<p class="lead" style="margin-top:4mm">4주 코스를 끝까지 해냈어요! 총정리에서 틀린 문제는 그 노래를 한 번 더 들어 보세요. 새 학년 첫 수업이 자신 있어질 거예요.</p>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>2022 개정 교육과정 기준 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답 (부모님용)</div>
+<h1><em>예비 4학년</em> 4주차 정답</h1>
+<p class="lead">틀린 칸이 있으면 그 요일 영상을 한 번 더 보고 다시 풀게 해 주세요.</p>
+<table><tr><td class="wk" colspan="2">월요일 · 4학년 1학기 과학송 (하) · 2회차 따라 부르기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>혼합물, 거름, 증발</b></td></tr><tr><td>문제 1</td><td><b>체</b></td></tr><tr><td>문제 2</td><td><b>자석</b></td></tr><tr><td>문제 3</td><td><b>염전</b></td></tr><tr><td class="wk" colspan="2">수요일 · 4학년 1학기 공식송 · 3회차 혼자 불러 보기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>90, 억, 그대로</b></td></tr><tr><td>문제 1</td><td><b>60°</b></td></tr><tr><td>문제 2</td><td><b>110°</b></td></tr><tr><td>문제 3</td><td><b>조</b></td></tr><tr><td class="wk" colspan="2">금요일 · 4주 총정리 테스트</td></tr><tr><td>문제 1</td><td><b>360°</b></td></tr><tr><td>문제 2</td><td><b>둔각</b></td></tr><tr><td>문제 3</td><td><b>10000 (만)</b></td></tr><tr><td>문제 4</td><td><b>몫 5, 나머지 0</b></td></tr><tr><td>문제 5</td><td><b>1 작게 (봉지 하나 줄여)</b></td></tr><tr><td>문제 6</td><td><b>아래층</b></td></tr><tr><td>문제 7</td><td><b>화석</b></td></tr><tr><td>문제 8</td><td><b>뿌리</b></td></tr><tr><td>문제 9</td><td><b>두 배</b></td></tr><tr><td>문제 10</td><td><b>그대로예요</b></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>겨울방학 4주 코스 · 4주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_예비6학년_3주차</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+</style></head><body><section class="page"><div class="band">겨울방학 4주 코스 · 3주차 학습지 · 6학년 1학기 과학 미리 보기</div>
+<h1><em>예비 6학년</em> 3주차 학습지</h1>
+<p class="lead">그날 영상을 본 뒤 그날 칸만 풀어요. 한 칸에 5분이면 충분해요.</p>
+<div class="day">
+<div class="dayh"><span class="dayn">월</span><span class="dayt"><a href="https://youtu.be/Pb5cuNfmHBU">6학년 1학기 과학송 (상) 지구와 달의 운동, 여러 가지 기체 · 1회차 듣기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 동쪽 · 공전 · 자전</span></div><div class="lyric"><div>♪ 지구는 서쪽에서 동쪽으로 하루에 한 바퀴, <span class="blank"></span></div><div>♪ 지구는 태양 둘레를 1년에 한 바퀴, <span class="blank"></span></div><div>♪ 그래서 해와 달은 <span class="blank"></span>에서 떠서 서쪽으로 져</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">낮과 밤이 생기는 까닭은?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">음력 15일쯤 보이는 달은?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">지구의 공전 때문에 계절마다 달라지는 것은?</span><span class="a"></span></div></div><div class="day">
+<div class="dayh"><span class="dayn">수</span><span class="dayt"><a href="https://youtu.be/Pb5cuNfmHBU">6학년 1학기 과학송 (상) · 2회차 따라 부르기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 커져 · 타는 · 석회수</span></div><div class="lyric"><div>♪ 산소는 색과 냄새가 없고, 다른 물질이 <span class="blank"></span> 것을 도와</div><div>♪ 이산화 탄소는 불을 끄고, <span class="blank"></span>를 뿌옇게 해</div><div>♪ 온도가 높아지면 기체의 부피가 <span class="blank"></span></div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">주사기 피스톤을 누르면 기체의 부피는 어떻게 될까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">소화기에 쓰는 기체는?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">공기는 여러 기체가 섞인 무엇일까요?</span><span class="a"></span></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>학습지 정답은 3쪽(부모님용)에 있어요 · 영상 제목을 누르면 유튜브가 열려요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page"><div class="band">겨울방학 4주 코스 · 3주차 학습지 · 6학년 1학기 과학 미리 보기</div>
+<div class="day">
+<div class="dayh"><span class="dayn">금</span><span class="dayt"><a href="https://youtu.be/qaKM7I9qsJs">6학년 1학기 과학송 (하) 식물의 구조와 기능, 빛과 렌즈 · 1회차 듣기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 광합성 · 볼록 렌즈 · 세포</span></div><div class="lyric"><div>♪ 생물을 이루는 가장 작은 단위, <span class="blank"></span></div><div>♪ 잎은 빛과 이산화 탄소와 물로 양분을 만들어, <span class="blank"></span></div><div>♪ 가운데가 가장자리보다 두꺼운 렌즈, <span class="blank"></span></div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">식물 세포에만 있고 동물 세포에는 없는 것은?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">잎의 기공으로 물이 빠져나가는 것을 무엇이라고 할까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">물속에 있는 다리가 짧아 보이는 까닭은?</span><span class="a"></span></div></div>
+<div class="weekly"><b>이번 주 한 줄 점검</b><br>
+가장 쉬웠던 노래: <span class="blank" style="min-width:60mm"></span><br>
+다시 듣고 싶은 노래: <span class="blank" style="min-width:60mm"></span><br>
+<b>부모님 확인</b> &nbsp; <span class="box"></span>월 &nbsp; <span class="box"></span>수 &nbsp; <span class="box"></span>금 &nbsp;&nbsp; 한마디: <span class="blank" style="min-width:55mm"></span></div>
+<p class="lead" style="margin-top:4mm">다음 주(4주차)는 마지막 주예요. 금요일에는 4주 총정리 테스트를 풀어요.</p>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>2022 개정 교육과정 기준 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답 (부모님용)</div>
+<h1><em>예비 6학년</em> 3주차 정답</h1>
+<p class="lead">틀린 칸이 있으면 그 요일 영상을 한 번 더 보고 다시 풀게 해 주세요.</p>
+<table><tr><td class="wk" colspan="2">월요일 · 6학년 1학기 과학송 (상) 지구와 달의 운동, 여러 가지 기체 · 1회차 듣기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>자전, 공전, 동쪽</b></td></tr><tr><td>문제 1</td><td><b>지구의 자전</b></td></tr><tr><td>문제 2</td><td><b>보름달</b></td></tr><tr><td>문제 3</td><td><b>밤하늘의 별자리</b></td></tr><tr><td class="wk" colspan="2">수요일 · 6학년 1학기 과학송 (상) · 2회차 따라 부르기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>타는, 석회수, 커져</b></td></tr><tr><td>문제 1</td><td><b>작아져요</b></td></tr><tr><td>문제 2</td><td><b>이산화 탄소</b></td></tr><tr><td>문제 3</td><td><b>혼합물</b></td></tr><tr><td class="wk" colspan="2">금요일 · 6학년 1학기 과학송 (하) 식물의 구조와 기능, 빛과 렌즈 · 1회차 듣기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>세포, 광합성, 볼록 렌즈</b></td></tr><tr><td>문제 1</td><td><b>세포벽</b></td></tr><tr><td>문제 2</td><td><b>증산 작용</b></td></tr><tr><td>문제 3</td><td><b>빛의 굴절</b></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>겨울방학 4주 코스 · 3주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>

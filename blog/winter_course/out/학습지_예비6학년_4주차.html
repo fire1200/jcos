@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_예비6학년_4주차</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+</style></head><body><section class="page"><div class="band">겨울방학 4주 코스 · 4주차 학습지 · 6학년 사회와 정리</div>
+<h1><em>예비 6학년</em> 4주차 학습지</h1>
+<p class="lead">그날 영상을 본 뒤 그날 칸만 풀어요. 한 칸에 5분이면 충분해요.</p>
+<div class="day">
+<div class="dayh"><span class="dayn">월</span><span class="dayt"><a href="https://youtu.be/qaKM7I9qsJs">6학년 1학기 과학송 (하) · 2회차 따라 부르기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 굴절 · 모아 · 프리즘</span></div><div class="lyric"><div>♪ 햇빛이 <span class="blank"></span>을 지나면 여러 가지 색으로 나타나</div><div>♪ 빛이 공기에서 물로 비스듬히 들어가면 꺾여, 빛의 <span class="blank"></span></div><div>♪ 볼록 렌즈는 빛을 <span class="blank"></span></div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">볼록 렌즈로 햇빛을 모은 곳의 온도는 어떻게 될까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">작은 것을 크게 보는 볼록 렌즈 도구는?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">식물의 뿌리가 하는 일을 하나 쓰세요.</span><span class="a"></span></div></div><div class="day">
+<div class="dayh"><span class="dayn">수</span><span class="dayt"><a href="https://youtu.be/3tPGhalirfw">현대사 연도 암기송 (6학년 사회)</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 월드컵 / 4·19 혁명 / 서울 올림픽</span></div><div class="lyric"><div>♪ 4월 19일 학생과 시민이 일어난 <span class="blank"></span></div><div>♪ 1988 <span class="blank"></span>, 동서 진영이 함께한 화합의 축제</div><div>♪ 2002년 한일 <span class="blank"></span>, 4강 신화와 붉은 함성</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">1987년 6월 민주 항쟁에서 국민이 요구한 것은?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">1997년 외환 위기 때 온 국민이 함께한 운동은?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">2000년 평양에서 처음 열린 것은?</span><span class="a"></span></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>학습지 정답은 3쪽(부모님용)에 있어요 · 영상 제목을 누르면 유튜브가 열려요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page"><div class="band">겨울방학 4주 코스 · 4주차 학습지 · 6학년 사회와 정리</div>
+<div class="day">
+<div class="dayh"><span class="dayn">금</span><span class="dayt">4주 총정리 테스트</span></div>
+
+<div class="step">4주 동안 배운 노래로 10문제!</div><div class="qq"><span class="n">1</span><span class="t">삼각기둥의 꼭짓점은 몇 개일까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">삼각기둥의 모서리는 몇 개일까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">비율 0.3을 백분율로 나타내면?</span><span class="a"></span></div><div class="qq"><span class="n">4</span><span class="t">가로 3 cm, 세로 4 cm, 높이 5 cm인 직육면체의 부피는?</span><span class="a"></span></div><div class="qq"><span class="n">5</span><span class="t"><span class="frac"><span>2</span><span>3</span></span> ÷ 4 = ?</span><span class="a"></span></div><div class="qq"><span class="n">6</span><span class="t">지구가 하루에 한 바퀴 스스로 도는 것은?</span><span class="a"></span></div><div class="qq"><span class="n">7</span><span class="t">석회수를 뿌옇게 하는 기체는?</span><span class="a"></span></div><div class="qq"><span class="n">8</span><span class="t">잎이 빛을 받아 양분을 만드는 것은?</span><span class="a"></span></div><div class="qq"><span class="n">9</span><span class="t">가운데가 가장자리보다 두꺼운 렌즈는?</span><span class="a"></span></div><div class="qq"><span class="n">10</span><span class="t">1960년 4·19 혁명은 무엇에 맞서 일어났을까요?</span><span class="a"></span></div></div>
+<div class="weekly"><b>이번 주 한 줄 점검</b><br>
+가장 쉬웠던 노래: <span class="blank" style="min-width:60mm"></span><br>
+다시 듣고 싶은 노래: <span class="blank" style="min-width:60mm"></span><br>
+<b>부모님 확인</b> &nbsp; <span class="box"></span>월 &nbsp; <span class="box"></span>수 &nbsp; <span class="box"></span>금 &nbsp;&nbsp; 한마디: <span class="blank" style="min-width:55mm"></span></div>
+<p class="lead" style="margin-top:4mm">4주 코스를 끝까지 해냈어요! 총정리에서 틀린 문제는 그 노래를 한 번 더 들어 보세요. 새 학년 첫 수업이 자신 있어질 거예요.</p>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>2022 개정 교육과정 기준 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답 (부모님용)</div>
+<h1><em>예비 6학년</em> 4주차 정답</h1>
+<p class="lead">틀린 칸이 있으면 그 요일 영상을 한 번 더 보고 다시 풀게 해 주세요.</p>
+<table><tr><td class="wk" colspan="2">월요일 · 6학년 1학기 과학송 (하) · 2회차 따라 부르기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>프리즘, 굴절, 모아</b></td></tr><tr><td>문제 1</td><td><b>높아져요</b></td></tr><tr><td>문제 2</td><td><b>돋보기</b></td></tr><tr><td>문제 3</td><td><b>물을 흡수해요 (식물을 지지해요)</b></td></tr><tr><td class="wk" colspan="2">수요일 · 현대사 연도 암기송 (6학년 사회)</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>4·19 혁명, 서울 올림픽, 월드컵</b></td></tr><tr><td>문제 1</td><td><b>대통령 직선제</b></td></tr><tr><td>문제 2</td><td><b>금 모으기 운동</b></td></tr><tr><td>문제 3</td><td><b>남북 정상 회담 (6·15 남북 공동 선언)</b></td></tr><tr><td class="wk" colspan="2">금요일 · 4주 총정리 테스트</td></tr><tr><td>문제 1</td><td><b>6개 (3 × 2)</b></td></tr><tr><td>문제 2</td><td><b>9개 (3 × 3)</b></td></tr><tr><td>문제 3</td><td><b>30%</b></td></tr><tr><td>문제 4</td><td><b>60 cm³</b></td></tr><tr><td>문제 5</td><td><b><span class="frac"><span>1</span><span>6</span></span></b></td></tr><tr><td>문제 6</td><td><b>자전</b></td></tr><tr><td>문제 7</td><td><b>이산화 탄소</b></td></tr><tr><td>문제 8</td><td><b>광합성</b></td></tr><tr><td>문제 9</td><td><b>볼록 렌즈</b></td></tr><tr><td>문제 10</td><td><b>3·15 부정 선거</b></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>겨울방학 4주 코스 · 4주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>

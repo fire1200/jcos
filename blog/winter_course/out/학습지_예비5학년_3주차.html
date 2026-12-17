@@ -1,0 +1,75 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_예비5학년_3주차</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+</style></head><body><section class="page"><div class="band">겨울방학 4주 코스 · 3주차 학습지 · 5학년 1학기 과학 미리 보기</div>
+<h1><em>예비 5학년</em> 3주차 학습지</h1>
+<p class="lead">그날 영상을 본 뒤 그날 칸만 풀어요. 한 칸에 5분이면 충분해요.</p>
+<div class="day">
+<div class="dayh"><span class="dayn">월</span><span class="dayt"><a href="https://youtu.be/zFBmnvEEQ5U">5학년 1학기 과학송 (상) 온도와 열, 태양계와 별 · 1회차 듣기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 대류 · 온도 · 전도</span></div><div class="lyric"><div>♪ 차갑고 따뜻한 정도를 숫자로, 그게 바로 <span class="blank"></span></div><div>♪ 고체에서는 고체를 따라 열이 이동해, <span class="blank"></span></div><div>♪ 액체와 기체는 데워진 것이 위로 올라가, <span class="blank"></span></div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">온도가 다른 두 물체가 닿으면 열은 어디에서 어디로 이동할까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">냄비 손잡이처럼 열의 이동을 막는 것을 무엇이라고 할까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">방 전체를 시원하게 하려면 에어컨은 위와 아래 중 어디에 두면 좋을까요?</span><span class="a"></span></div></div><div class="day">
+<div class="dayh"><span class="dayn">수</span><span class="dayt"><a href="https://youtu.be/zFBmnvEEQ5U">5학년 1학기 과학송 (상) · 2회차 따라 부르기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 빛 · 수성 · 목성 · 북두칠성</span></div><div class="lyric"><div>♪ 가장 큰 행성은 <span class="blank"></span>, 가장 작은 행성은 <span class="blank"></span></div><div>♪ 별은 스스로 <span class="blank"></span>을 내고, 행성은 햇빛을 반사해 빛나</div><div>♪ 북쪽 하늘의 <span class="blank"></span>, W 모양 카시오페이아자리</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">태양계의 중심은 무엇일까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">태양에서 가까운 행성부터 4개를 차례로 쓰세요.</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">북쪽을 알려 주는 별은?</span><span class="a"></span></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>학습지 정답은 3쪽(부모님용)에 있어요 · 영상 제목을 누르면 유튜브가 열려요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page"><div class="band">겨울방학 4주 코스 · 3주차 학습지 · 5학년 1학기 과학 미리 보기</div>
+<div class="day">
+<div class="dayh"><span class="dayn">금</span><span class="dayt"><a href="https://youtu.be/kl8KwsMmCkQ">5학년 1학기 과학송 (하) 용해와 용액, 다양한 생물 · 1회차 듣기</a></span></div>
+<div class="step">① 노래를 듣고 빈칸을 채워요 <span class="bank">보기 용매 · 균류 · 용해 · 용질</span></div><div class="lyric"><div>♪ 소금이 물에 녹아 골고루 섞이는 현상, <span class="blank"></span></div><div>♪ 녹는 소금은 <span class="blank"></span>, 녹이는 물은 <span class="blank"></span></div><div>♪ 버섯과 곰팡이는 <span class="blank"></span>, 가는 실 같은 균사</div></div>
+<div class="step">② 문제를 풀어요</div><div class="qq"><span class="n">1</span><span class="t">각설탕이 물에 녹기 전과 녹은 후의 무게는 어떨까요?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">진한 설탕물에 메추리알을 넣으면 어떻게 될까요?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">세균이 김치와 된장을 만드는 작용을 무엇이라고 할까요?</span><span class="a"></span></div></div>
+<div class="weekly"><b>이번 주 한 줄 점검</b><br>
+가장 쉬웠던 노래: <span class="blank" style="min-width:60mm"></span><br>
+다시 듣고 싶은 노래: <span class="blank" style="min-width:60mm"></span><br>
+<b>부모님 확인</b> &nbsp; <span class="box"></span>월 &nbsp; <span class="box"></span>수 &nbsp; <span class="box"></span>금 &nbsp;&nbsp; 한마디: <span class="blank" style="min-width:55mm"></span></div>
+<p class="lead" style="margin-top:4mm">다음 주(4주차)는 마지막 주예요. 금요일에는 4주 총정리 테스트를 풀어요.</p>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>2022 개정 교육과정 기준 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답 (부모님용)</div>
+<h1><em>예비 5학년</em> 3주차 정답</h1>
+<p class="lead">틀린 칸이 있으면 그 요일 영상을 한 번 더 보고 다시 풀게 해 주세요.</p>
+<table><tr><td class="wk" colspan="2">월요일 · 5학년 1학기 과학송 (상) 온도와 열, 태양계와 별 · 1회차 듣기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>온도, 전도, 대류</b></td></tr><tr><td>문제 1</td><td><b>온도가 높은 곳에서 낮은 곳으로</b></td></tr><tr><td>문제 2</td><td><b>단열</b></td></tr><tr><td>문제 3</td><td><b>위</b></td></tr><tr><td class="wk" colspan="2">수요일 · 5학년 1학기 과학송 (상) · 2회차 따라 부르기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>목성, 수성, 빛, 북두칠성</b></td></tr><tr><td>문제 1</td><td><b>태양</b></td></tr><tr><td>문제 2</td><td><b>수성, 금성, 지구, 화성</b></td></tr><tr><td>문제 3</td><td><b>북극성</b></td></tr><tr><td class="wk" colspan="2">금요일 · 5학년 1학기 과학송 (하) 용해와 용액, 다양한 생물 · 1회차 듣기</td></tr><tr><td style="width:30mm">가사 빈칸</td><td><b>용해, 용질, 용매, 균류</b></td></tr><tr><td>문제 1</td><td><b>같아요</b></td></tr><tr><td>문제 2</td><td><b>높이 떠요</b></td></tr><tr><td>문제 3</td><td><b>발효</b></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>겨울방학 4주 코스 · 3주차 정답 · 문제는 영상 속 노래 가사에서만 냈어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>

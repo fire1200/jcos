@@ -103,11 +103,12 @@ def lyric_html(lines):
 
 def day_block(day, title, vid, lines, bank, qs):
     q = "".join(f'<div class="qq"><span class="n">{i}</span><span class="t">{t}</span><span class="a"></span></div>' for i, (t, a) in enumerate(qs, 1))
+    bank_html = '<span class="bank">보기 없이 혼자 채워 봐요</span>' if not bank else f'<span class="bank">보기 {bank}</span>'
+    step1 = f'<div class="step">① 노래를 듣고 빈칸을 채워요 {bank_html}</div><div class="lyric">{lyric_html(lines)}</div>' if lines else ""
     return f"""<div class="day">
-<div class="dayh"><span class="dayn">{day}</span><span class="dayt">{f'<a href="{YT}{vid}">{title}</a>' if vid else title + ' <span class="tag new">새 영상</span>'}</span></div>
-<div class="step">① 노래를 듣고 빈칸을 채워요 {'<span class="bank">보기 없이 혼자 채워 봐요</span>' if not bank else f'<span class="bank">보기 {bank}</span>'}</div>
-<div class="lyric">{lyric_html(lines)}</div>
-<div class="step">② 문제를 풀어요</div>{q}</div>"""
+<div class="dayh"><span class="dayn">{day}</span><span class="dayt">{f'<a href="{YT}{vid}">{title}</a>' if vid else (title if vid == "" else title + ' <span class="tag new">새 영상</span>')}</span></div>
+{step1}
+<div class="step">{'② 문제를 풀어요' if lines else '4주 동안 배운 노래로 10문제!'}</div>{q}</div>"""
 
 
 def week_pages(grade, theme, days, wk=1, next_note="다음 주(2주차)부터는 새 학년 1학기 노래를 미리 들어요. 2주차 학습지는 블로그에 올라와요."):
@@ -129,7 +130,8 @@ def week_pages(grade, theme, days, wk=1, next_note="다음 주(2주차)부터는
     rows = []
     for day, title, vid, lines, blanks, bank, qs in days:
         rows.append(f'<tr><td class="wk" colspan="2">{day}요일 · {title}</td></tr>')
-        rows.append(f'<tr><td style="width:30mm">가사 빈칸</td><td><b>{", ".join(blanks)}</b></td></tr>')
+        if blanks:
+            rows.append(f'<tr><td style="width:30mm">가사 빈칸</td><td><b>{", ".join(blanks)}</b></td></tr>')
         for i, (t, a) in enumerate(qs, 1):
             rows.append(f'<tr><td>문제 {i}</td><td><b>{a}</b></td></tr>')
     p3 = f"""<section class="page key"><div class="band">정답 (부모님용)</div>
