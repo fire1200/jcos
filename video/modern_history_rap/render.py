@@ -1180,7 +1180,7 @@ def recap_image(i, page, n):
         for j, it in enumerate(items):
             col = RC_COLS[j % len(RC_COLS)]
             c.circle((110, y), size * .62, col, None, 0)
-            c.text((110, y), str(j + 1), int(size * .8), (255, 255, 255))
+            c.text((110, y), str(page.get("start", 1) + j), int(size * .8), (255, 255, 255))   # "start": 2장째 번호 이어 가기
             sz = c.fit(it, size, RC_W - 240 - (STK_D + 40 if stk else 0))
             f, fs = c.font(sz), c.font(sz * .9)
             w = sum((max(fs.getlength(q) for q in p.split("/")) / SS + sz * .3) if re.fullmatch(r"\d+/\d+", p) else f.getlength(p) / SS

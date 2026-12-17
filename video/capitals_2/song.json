@@ -29,5 +29,32 @@
  "split_long": 99,
  "promo": false,
  "card_style": "soft",
- "cards_module": "capitals2_cards"
+ "cards_module": "capitals2_cards",
+ "recap": {
+  "pages": [
+   {
+    "title": "오늘 모은 수도 도장",
+    "items": [
+     "영국  수도 런던",
+     "프랑스  수도 파리",
+     "독일  수도 베를린",
+     "이탈리아  수도 로마",
+     "스페인  수도 마드리드"
+    ],
+    "sticker": "W2_01"
+   },
+   {
+    "title": "오늘 모은 수도 도장",
+    "items": [
+     "포르투갈  수도 리스본",
+     "그리스  수도 아테네",
+     "러시아  수도 모스크바",
+     "노르웨이  수도 오슬로",
+     "폴란드  수도 바르샤바"
+    ],
+    "sticker": "W2_14",
+    "start": 6
+   }
+  ]
+ }
 }

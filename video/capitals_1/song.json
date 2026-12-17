@@ -29,5 +29,32 @@
  "split_long": 99,
  "promo": false,
  "card_style": "soft",
- "cards_module": "capitals1_cards"
+ "cards_module": "capitals1_cards",
+ "recap": {
+  "pages": [
+   {
+    "title": "오늘 모은 수도 도장",
+    "items": [
+     "대한민국  수도 서울",
+     "중국  수도 베이징",
+     "일본  수도 도쿄",
+     "몽골  수도 울란바토르",
+     "태국  수도 방콕"
+    ],
+    "sticker": "W1_01"
+   },
+   {
+    "title": "오늘 모은 수도 도장",
+    "items": [
+     "베트남  수도 하노이",
+     "필리핀  수도 마닐라",
+     "인도  수도 뉴델리",
+     "사우디아라비아  수도 리야드",
+     "튀르키예  수도 앙카라"
+    ],
+    "sticker": "W1_14",
+    "start": 6
+   }
+  ]
+ }
 }
