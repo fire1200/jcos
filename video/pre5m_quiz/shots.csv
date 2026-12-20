@@ -1,0 +1,15 @@
+start,end,image,effect,motion
+0.000,0.800,pre5m_03.png,none,in
+0.800,3.000,pre5m_03.png,none,left
+3.000,11.500,pre5m_03.png,none,right
+11.500,20.500,f5m_04.png,none,in
+20.500,31.000,pre5m_03.png,none,left
+31.000,39.000,f5m_04.png,none,right
+39.000,47.500,pre5m_03.png,none,in
+47.500,53.000,f5m_04.png,none,left
+53.000,59.500,pre5m_03.png,none,right
+59.500,69.000,f5m_04.png,none,in
+69.000,77.000,pre5m_03.png,none,left
+77.000,88.000,f5m_04.png,none,right
+88.000,96.000,pre5m_04.png,none,in
+96.000,103.990,pre5m_04.png,none,left

@@ -1,0 +1,4 @@
+start,end,image,effect,motion
+0.400,5.800,pre5m_01.png,none,in
+5.800,36.000,pre5m_01.png,none,left
+36.000,39.500,pre5m_04.png,none,right
