@@ -1,5 +1,5 @@
 {
- "duration": 148.8,
+ "duration": 154.3,
  "title": "유럽 나라와 수도",
  "subtitle": "지구 한 바퀴 냥냥 여행 수도 편 2",
  "timeline_years": [
@@ -7,7 +7,7 @@
   "6~10번 나라",
   "퀴즈"
  ],
- "intro_end": 16.3,
+ "intro_end": 16.87,
  "outro_start": 999,
  "scenes": [
   [
@@ -55,6 +55,7 @@
     "sticker": "W2_14",
     "start": 6
    }
-  ]
+  ],
+  "two_pages_min": 9
  }
 }
