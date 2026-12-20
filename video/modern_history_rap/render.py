@@ -1431,11 +1431,38 @@ def draw_soft_card(img, t, r):
     img *= 1 - _VIGN[0] * a
     card = soft_card_image(key)
     rise = (1 - ease((t - t0) / .6)) * 24
-    over(img, card, 70, int(H * .40 - card.shape[0] / 2 + rise), a)
+    y0 = int(H * .40 - card.shape[0] / 2 + rise)
+    if CFG.get("soft_panel"):   # 그림 왼쪽이 비어 있지 않을 때: 카드 뒤에 반투명 판
+        over(img, soft_panel_image(key), 30, y0 + 10, a)
+    over(img, card, 70, y0, a)
+
+
+_SOFT_PANEL = {}
+
+
+def soft_panel_image(key):
+    if key not in _SOFT_PANEL:
+        card = soft_card_image(key)
+        cols = np.where(card[..., 3].max(0) > .3)[0]
+        rows = np.where(card[..., 3].max(1) > .3)[0]
+        w = int(cols.max() + 100) if len(cols) else 400
+        h = int(rows.max() - rows.min() + 60) if len(rows) else 300
+        im = Image.new("RGBA", (w * 2, h * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rounded_rectangle([0, 0, w * 2 - 1, h * 2 - 1], 60, fill=(30, 22, 40, 150))
+        p = np.asarray(im.resize((w, h), Image.LANCZOS), np.float32) / 255
+        out = np.zeros((int(rows.min()) + h, w, 4), np.float32)
+        out[int(rows.min()) - 30 if rows.min() >= 30 else 0:][:h] = p[:len(out[int(rows.min()) - 30 if rows.min() >= 30 else 0:])]
+        _SOFT_PANEL[key] = out
+    return _SOFT_PANEL[key]
 
 
 # CLEAN=1: 자막·연도 카드·연도 바 없이 그림만 (싱크 도구에서 쓸 미리보기용)
 CLEAN = os.environ.get("CLEAN") == "1"
+EXTRA = None
+if CFG.get("overlay_module"):
+    sys.path.insert(0, os.path.dirname(HERE))
+    import importlib
+    EXTRA = importlib.import_module(CFG["overlay_module"])
 
 
 def overlay(img, t):
@@ -1458,6 +1485,8 @@ def overlay(img, t):
         draw_subtitle(img, r, t)
     if t_in <= t < t_out and not rc:
         draw_timeline(img, t, r)
+    if EXTRA:   # song.json "overlay_module": 곡마다 화면 위 장치 (열쇠 칸, 타이머 등)
+        EXTRA.draw(img, t, sys.modules[__name__], rc)
     draw_recap(img, t)
     draw_credits(img, t)
     draw_promo(img, t)

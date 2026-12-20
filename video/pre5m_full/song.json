@@ -1,0 +1,103 @@
+{
+ "duration": 266.74,
+ "title": "새 학년 미리 보기",
+ "subtitle": "방학특강 선행학습 예비 5학년 수학",
+ "timeline_years": [
+  "혼합 계산",
+  "약수와 배수",
+  "약분과 통분",
+  "넓이와 대응",
+  "보스 문제"
+ ],
+ "intro_end": 4.67,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "pre5m_01"
+ ],
+ "outro_shots": [
+  "pre5m_04"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "pre5m_cards",
+ "soft_maxw": 620,
+ "soft_panel": true,
+ "overlay_module": "pre5m_overlay",
+ "pre5m": {
+  "timers": [
+   [
+    144.86,
+    149.86
+   ],
+   [
+    168.17,
+    173.17
+   ],
+   [
+    191.61,
+    196.61
+   ],
+   [
+    207.69,
+    212.69
+   ],
+   [
+    231.3,
+    236.3
+   ]
+  ],
+  "keys": [
+   40.64,
+   67.26,
+   98.12,
+   123.69
+  ],
+  "hud_from": 5.32,
+  "boss_from": 126.97,
+  "hits": [
+   151.36,
+   174.99,
+   197.58,
+   212.71,
+   237.17
+  ],
+  "hud_to": 254.7
+ },
+ "recap": {
+  "start": 254.8,
+  "end": 266.54,
+  "pages": [
+   {
+    "title": "오늘 모은 열쇠 4개",
+    "items": [
+     "괄호 먼저, × ÷ 다음, + − 나중",
+     "약수는 나누어떨어지게, 배수는 몇 배",
+     "약분은 같은 수로 나누기, 통분은 분모 맞추기",
+     "삼각형 넓이 = 밑변 × 높이 ÷ 2"
+    ],
+    "sticker": "pre5m_04"
+   },
+   {
+    "title": "학습지 무료",
+    "items": [
+     "보스 문제 5개 학습지",
+     "네이버 블로그 「호크마 차일드 스터디」",
+     "방학 4주 계획표도 함께"
+    ],
+    "sticker": "pre5m_01"
+   }
+  ]
+ }
+}
