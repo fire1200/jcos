@@ -96,8 +96,9 @@ def draw(img, t, R, rc=False):
     P = R.CFG.get("pre5m", {})
     if rc:
         return
+    boss_fx(img, t, R)
     # 열쇠 칸
-    a0, a1 = P.get("hud_from", 0), P.get("boss_from", 999)
+    a0, a1 = P.get("hud_from", 0), (P.get("boss_fx") or [0, P.get("boss_from", 999) + .4])[1] - .4
     if a0 <= t < a1 + .4:
         keys = P.get("keys", [])
         n = sum(1 for x in keys if t >= x)
@@ -119,3 +120,41 @@ def draw(img, t, R, rc=False):
             pulse = 1 - (el % 1)
             im = timer_image(R, n, el / (e - s))
             R.over(img, im, 150, 600 - int(8 * pulse), a)
+
+
+def boss_fx(img, t, R):
+    """보스 등장 전환: 어두워지며 긴장 → 쿵! 번쩍 + 흔들림 → 큰 제목 「보스 등장!」과 규칙 한 줄."""
+    fx = R.CFG.get("pre5m", {}).get("boss_fx")
+    if not fx:
+        return
+    s, boom, e = fx
+    if s <= t < boom:   # 점점 어두워지고 가장자리가 붉게 떨림
+        p = (t - s) / (boom - s)
+        img *= 1 - .45 * p ** 1.5
+        if "vig" not in _C:
+            yy, xx = np.mgrid[0:R.H, 0:R.W].astype(np.float32)
+            d = np.sqrt(((xx - R.W / 2) / (R.W / 2)) ** 2 + ((yy - R.H / 2) / (R.H / 2)) ** 2)
+            _C["vig"] = np.clip(d - .55, 0, 1)[..., None]
+        img += _C["vig"] * np.array([.55, .12, .45], np.float32) * p * (.7 + .3 * math.sin(t * 40))
+    if boom <= t < boom + .6:   # 흔들림
+        k = (1 - (t - boom) / .6)
+        dx, dy = int(26 * k * math.sin((t - boom) * 70)), int(16 * k * math.cos((t - boom) * 55))
+        img[:] = np.roll(np.roll(img, dx, 1), dy, 0)
+    if boom <= t < boom + .45:   # 번쩍
+        a = 1 - (t - boom) / .45
+        img[:] = img * (1 - .85 * a) + .85 * a
+    if boom + .05 <= t < e:   # 제목
+        T = R.tx()
+        if "btitle" not in _C:
+            _C["btitle"] = T.label("보스 등장!", R.FONT_DISPLAY, 190, None, (255, 236, 120), shadow=22, glow=((190, 90, 255), 34, .9))
+            _C["brule"] = T.label("문제를 맞힐 때마다 보스 체력이 1칸씩 줄어요!", R.FONT_BODY, 52, "Bold", (255, 255, 255), shadow=14)
+        a = R.ease((t - boom) / .3) * R.ease((e - t) / .4)
+        ti, ru = _C["btitle"], _C["brule"]
+        pop = 1 + .25 * max(0, 1 - (t - boom) / .35)
+        if pop > 1.001:
+            h, w = int(ti.shape[0] * pop), int(ti.shape[1] * pop)
+            ti = np.asarray(Image.fromarray((ti * 255).astype(np.uint8), "RGBA").resize((w, h), Image.BILINEAR), np.float32) / 255
+        img *= 1 - .25 * a
+        R.over(img, ti, (R.W - ti.shape[1]) // 2, 300 - ti.shape[0] // 2, a)
+        ra = R.ease((t - boom - .6) / .4) * R.ease((e - t) / .4)
+        R.over(img, ru, (R.W - ru.shape[1]) // 2, 450, ra)

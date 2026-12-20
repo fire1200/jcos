@@ -33,7 +33,7 @@ os.makedirs(OUT, exist_ok=True)
 for song in SONGS:
     if not os.path.exists(os.path.join(HERE, song, "timing.csv")):
         continue
-    rows = list(csv.DictReader(open(os.path.join(HERE, song, "timing.csv"), encoding="utf-8-sig")))
+    rows = [r for r in csv.DictReader(open(os.path.join(HERE, song, "timing.csv"), encoding="utf-8-sig")) if r["text"].strip()]
     from final_cards import preroll
     off = preroll(song)   # 기말평가송: 맨 앞 핵심 미리보기만큼 뒤로
     path = os.path.join(OUT, song + ".srt")

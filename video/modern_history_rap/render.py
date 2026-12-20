@@ -1477,6 +1477,8 @@ def overlay(img, t):
     rc = recap_on(t) or credits_on(t)
     if GEO and not rc:
         draw_map(img, t)
+    if r and not r.get("text", "").strip():   # 글 없는 줄 (그림만 붙잡는 전환 구간)
+        r = None
     if r and not rc:
         if SOFT:
             draw_soft_card(img, t, r)

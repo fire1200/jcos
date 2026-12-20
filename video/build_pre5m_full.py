@@ -33,6 +33,30 @@ def tone(freq, dur, decay, vol):
     return np.stack([w, w], 1).astype(np.float32)
 
 
+def boss_fx():
+    """보스 등장: 1.5초 동안 올라가는 쉭 소리 → 쿵! → 반짝 (모두 3.2초). 쿵은 BOOM초."""
+    n = int(3.2 * SR); t = np.arange(n) / SR
+    rng = np.random.default_rng(5)
+    noise = rng.standard_normal(n).astype(np.float32)
+    hiss = noise   # 쉭 소리 (밝은 잡음)
+    rise = np.clip(t / BOOM, 0, 1) ** 2.2 * (t < BOOM)
+    sweep = np.sin(2 * np.pi * np.cumsum(220 + 900 * np.clip(t / BOOM, 0, 1) ** 2) / SR) * rise * .18
+    w = hiss * rise * .06 + sweep
+    tb = np.clip(t - BOOM, 0, None) * (t >= BOOM)
+    w += (np.sin(2 * np.pi * 52 * tb) * .9 + np.sin(2 * np.pi * 78 * tb) * .4) * np.exp(-tb / .45) * (t >= BOOM) * .55
+    w += noise * np.exp(-tb / .06) * (t >= BOOM) * .25
+    x = np.stack([w, w], 1).astype(np.float32)
+    for j, fq in enumerate((1568, 2093, 2637)):
+        c = tone(fq, 1.0, .25, .10)
+        i = int((BOOM + .15 + j * .12) * SR)
+        x[i:i + len(c)] += c[:n - i]
+    x[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))[:, None]
+    return x
+
+
+BOOM = 1.5
+
+
 def tick_bed():
     x = np.zeros((int(TIMER * SR), 2), np.float32)
     for k in range(int(TIMER * 2)):
@@ -51,9 +75,9 @@ m_cut = (max(0, f(M[0], "start") - .5), f(M[-1], "end") + 1.4)
 q_out = f(Q[-1], "end")
 BAR = 60 / 105 * 4   # 징글 구호 뒤 한 마디 쉬었다가 미션으로 (징글 끝 구호 뒤 반주에서 한 마디)
 bar = (f(J[1], "end") + .3, f(J[1], "end") + .3 + BAR)
-segs = [("pre5m_jingle",) + j_in, ("pre5m_jingle",) + bar, ("pre5m_mission",) + m_cut]
+segs = [("pre5m_jingle",) + j_in, ("pre5m_jingle",) + bar, ("pre5m_mission",) + m_cut, ("boss",)]
 qs = [r for r in Q if r["kind"] == "quiz"]
-qa = max(0, f(Q[0], "start") - .4)
+qa = 0.15   # 문제 곡 앞 반주부터 (보스 등장 뒤 자연스럽게 이어지게)
 for r in qs:
     nxt = [x for x in Q if x["kind"] == "quizr" and f(x, "start") >= f(r, "end") - .01][0]
     cut = min(f(r, "end") + .15, f(nxt, "start") - .02)
@@ -63,7 +87,14 @@ segs.append(("pre5m_jingle", f(J[1], "start") - .25, f(J[1], "end") + .6))
 
 audio, place, t = [], [], 0.0   # place: (곡, src0, src1, dst0)
 timers = []
+boss_t = None
 for s in segs:
+    if s[0] == "boss":
+        x = boss_fx(); boss_t = t
+        # 미션 끝과 살짝 겹치게 (0.6초 앞당겨 섞기)
+        ov = int(.6 * SR); prev = audio[-1]
+        prev[-ov:] += x[:ov]; audio.append(x[ov:]); t += (len(x) - ov) / SR; boss_t -= .6
+        continue
     if s[0] == "timer":
         audio.append(tick_bed()); timers.append((t, t + TIMER)); t += TIMER
         continue
@@ -127,6 +158,8 @@ for r in M:
         yr = u[1]
     add(st, en, "line" if r["kind"] == "outro" else r["kind"], frac(r["text"]), yr if r["kind"] != "outro" else "보스 문제",
         ev, r["shots"])
+# 보스 등장 전환: 글 없는 줄로 보스 그림을 붙잡아 둠 (자막은 비어 있어 나오지 않음)
+add(round(boss_t, 2), T("pre5m_quiz", f(Q[0], "start")) - .02, "fx", "", "보스 문제", "", "pre5m_03")
 qn = 0
 tq = iter(timers)
 for r in Q:
@@ -163,7 +196,8 @@ cfg = {
     "pre5m": {"timers": [[round(a, 2), round(b, 2)] for a, b in timers],
               "keys": [T("pre5m_mission", f(r, "start")) for r in M if r["kind"] == "hook"],
               "hud_from": round(T("pre5m_mission", f(M[0], "start")), 2),
-              "boss_from": round(T("pre5m_mission", f(M[-1], "start")), 2),
+              "boss_from": round(T("pre5m_quiz", f(Q[0], "start")) - .4, 2),
+              "boss_fx": [round(boss_t, 2), round(boss_t + BOOM, 2), T("pre5m_quiz", f(Q[0], "start"))],
               "hits": [float(x["start"]) for x in out if x["kind"] == "quizr"],
               "hud_to": round(q_end + .2, 2)},
     "recap": {"start": round(q_end + .3, 2), "end": round(DUR - .2, 2), "pages": [
