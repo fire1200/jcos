@@ -1,0 +1,60 @@
+{
+ "duration": 0,
+ "title": "마음과 말의 사자성어",
+ "subtitle": "사자가 알려 주는 사자성어 4편",
+ "timeline_years": [
+  "1~5번 사자성어",
+  "6~10번 사자성어",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "I4_01"
+ ],
+ "outro_shots": [
+  "I4_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "idioms4_cards",
+ "recap": {
+  "pages": [
+   {
+    "title": "오늘 배운 사자성어",
+    "items": [
+     "역지사지  易地思之  처지를 바꾸어 생각함",
+     "이심전심  以心傳心  말 없이 마음이 통함",
+     "동고동락  同苦同樂  괴로움 즐거움을 함께함",
+     "죽마고우  竹馬故友  어릴 때부터 친한 친구",
+     "결초보은  結草報恩  은혜를 잊지 않고 갚음"
+    ],
+    "sticker": "I4_01"
+   },
+   {
+    "title": "오늘 배운 사자성어",
+    "items": [
+     "동병상련  同病相憐  같은 처지끼리 위로함",
+     "이구동성  異口同聲  여럿이 같은 말을 함",
+     "동문서답  東問西答  묻는 말에 엉뚱한 대답",
+     "감언이설  甘言利說  달콤한 말로 꾀어냄",
+     "유구무언  有口無言  할 말이 없음"
+    ],
+    "sticker": "I4_14",
+    "start": 6
+   }
+  ]
+ }
+}

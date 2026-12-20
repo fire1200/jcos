@@ -1,0 +1,60 @@
+{
+ "duration": 0,
+ "title": "생활 속 교훈 사자성어",
+ "subtitle": "사자가 알려 주는 사자성어 5편",
+ "timeline_years": [
+  "1~5번 사자성어",
+  "6~10번 사자성어",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "I5_01"
+ ],
+ "outro_shots": [
+  "I5_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "idioms5_cards",
+ "recap": {
+  "pages": [
+   {
+    "title": "오늘 배운 사자성어",
+    "items": [
+     "자업자득  自業自得  내가 한 일은 내가 받음",
+     "인과응보  因果應報  한 대로 결과를 받음",
+     "사필귀정  事必歸正  결국 바르게 돌아감",
+     "전화위복  轉禍爲福  나쁜 일이 복이 됨",
+     "고진감래  苦盡甘來  고생 끝에 즐거움"
+    ],
+    "sticker": "I5_01"
+   },
+   {
+    "title": "오늘 배운 사자성어",
+    "items": [
+     "설상가상  雪上加霜  엎친 데 덮친 격",
+     "금상첨화  錦上添花  좋은 일에 좋은 일",
+     "우왕좌왕  右往左往  이리저리 갈팡질팡",
+     "자화자찬  自畫自讚  스스로 자랑함",
+     "청출어람  靑出於藍  제자가 스승보다 나음"
+    ],
+    "sticker": "I5_14",
+    "start": 6
+   }
+  ]
+ }
+}

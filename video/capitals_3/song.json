@@ -1,0 +1,60 @@
+{
+ "duration": 0,
+ "title": "아메리카 아프리카 오세아니아 나라와 수도",
+ "subtitle": "지구 한 바퀴 냥냥 여행 수도 편 3",
+ "timeline_years": [
+  "1~5번 나라",
+  "6~10번 나라",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "W3_01"
+ ],
+ "outro_shots": [
+  "W3_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "capitals3_cards",
+ "recap": {
+  "pages": [
+   {
+    "title": "오늘 모은 수도 도장",
+    "items": [
+     "미국  수도 워싱턴 D.C.  (백악관)",
+     "캐나다  수도 오타와  (단풍잎 나라)",
+     "멕시코  수도 멕시코시티  (타코)",
+     "브라질  수도 브라질리아  (아마존 숲)",
+     "아르헨티나  수도 부에노스아이레스  (탱고)"
+    ],
+    "sticker": "W3_01"
+   },
+   {
+    "title": "오늘 모은 수도 도장",
+    "items": [
+     "이집트  수도 카이로  (피라미드)",
+     "케냐  수도 나이로비  (사파리)",
+     "나이지리아  수도 아부자  (커다란 바위산)",
+     "오스트레일리아  수도 캔버라  (캥거루)",
+     "뉴질랜드  수도 웰링턴  (키위새)"
+    ],
+    "sticker": "W3_14",
+    "start": 6
+   }
+  ]
+ }
+}

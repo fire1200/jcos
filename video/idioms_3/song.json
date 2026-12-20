@@ -1,0 +1,60 @@
+{
+ "duration": 0,
+ "title": "공부와 노력의 사자성어",
+ "subtitle": "사자가 알려 주는 사자성어 3편",
+ "timeline_years": [
+  "1~5번 사자성어",
+  "6~10번 사자성어",
+  "퀴즈"
+ ],
+ "intro_end": 0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "I3_01"
+ ],
+ "outro_shots": [
+  "I3_14"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "card_style": "soft",
+ "cards_module": "idioms3_cards",
+ "recap": {
+  "pages": [
+   {
+    "title": "오늘 배운 사자성어",
+    "items": [
+     "대기만성  大器晩成  큰 인물은 늦게 이루어짐",
+     "우공이산  愚公移山  꾸준하면 산도 옮김",
+     "형설지공  螢雪之功  어려워도 꾸준히 공부함",
+     "주경야독  晝耕夜讀  낮에 일하고 밤에 공부",
+     "마부작침  磨斧作針  끈기 있게 하면 이룸"
+    ],
+    "sticker": "I3_01"
+   },
+   {
+    "title": "오늘 배운 사자성어",
+    "items": [
+     "온고지신  溫故知新  옛것을 익혀 새것을 앎",
+     "일취월장  日就月將  날마다 달마다 발전함",
+     "괄목상대  刮目相對  실력이 눈에 띄게 늚",
+     "유비무환  有備無患  미리 준비하면 걱정 없음",
+     "수불석권  手不釋卷  손에서 책을 놓지 않음"
+    ],
+    "sticker": "I3_14",
+    "start": 6
+   }
+  ]
+ }
+}
