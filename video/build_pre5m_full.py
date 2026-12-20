@@ -49,7 +49,9 @@ f = lambda r, k: float(r[k])
 j_in = (max(0, f(J[0], "start") - .5), f(J[0], "end") + .45)
 m_cut = (max(0, f(M[0], "start") - .5), f(M[-1], "end") + 1.4)
 q_out = f(Q[-1], "end")
-segs = [("pre5m_jingle",) + j_in, ("pre5m_mission",) + m_cut]
+BAR = 60 / 105 * 4   # 징글 구호 뒤 한 마디 쉬었다가 미션으로 (징글 끝 구호 뒤 반주에서 한 마디)
+bar = (f(J[1], "end") + .3, f(J[1], "end") + .3 + BAR)
+segs = [("pre5m_jingle",) + j_in, ("pre5m_jingle",) + bar, ("pre5m_mission",) + m_cut]
 qs = [r for r in Q if r["kind"] == "quiz"]
 qa = max(0, f(Q[0], "start") - .4)
 for r in qs:
@@ -67,7 +69,10 @@ for s in segs:
         continue
     x = load(*s)
     last = s is segs[-1] or s[0] == "pre5m_mission" or (s[0] == "pre5m_quiz" and s is segs[-2])
-    x = fade(x, .25 if s is segs[0] else .02, 1.2 if last else .02)
+    if s is segs[1]:
+        x = fade(x, .12, .7)
+    else:
+        x = fade(x, .25 if s is segs[0] else .02, 1.2 if last else (.12 if s is segs[0] else .02))
     audio.append(x); place.append((s[0], s[1], s[2], t)); t += len(x) / SR
 y = np.concatenate(audio)
 DUR = len(y) / SR
@@ -148,7 +153,7 @@ cfg = {
     "title": "새 학년 미리 보기",
     "subtitle": "방학특강 선행학습 예비 5학년 수학",
     "timeline_years": ["혼합 계산", "약수와 배수", "약분과 통분", "넓이와 대응", "보스 문제"],
-    "intro_end": round(T("pre5m_jingle", f(J[0], "end")) + .3, 2),
+    "intro_end": round(T("pre5m_jingle", f(J[0], "end")) + .45 + BAR - .3, 2),
     "outro_start": 999,
     "scenes": [[0, "magic", 11]], "effects": {}, "fill_gaps": True, "layout": "science",
     "intro_shots": ["pre5m_01"], "outro_shots": ["pre5m_04"],
