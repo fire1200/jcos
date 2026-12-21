@@ -1,0 +1,14 @@
+start,end,image,effect,motion
+0.300,14.300,pre5m_03.png,none,in
+14.300,16.300,pre5m_03.png,none,left
+16.300,20.300,pre_board.png,none,right
+20.300,22.300,pre5m_03.png,none,in
+22.300,26.300,pre_board.png,none,left
+26.300,30.300,pre5m_03.png,none,right
+30.300,34.300,pre_board.png,none,in
+34.300,36.300,pre5m_03.png,none,left
+36.300,44.300,pre_board.png,none,right
+44.300,54.300,pre5m_03.png,none,in
+54.300,60.300,pre_board.png,none,left
+60.300,65.300,pre5m_04.png,none,right
+65.300,77.590,pre5m_04.png,none,in

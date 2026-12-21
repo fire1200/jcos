@@ -82,6 +82,9 @@ for song, path in (("mission", sys.argv[2]), ("quiz", sys.argv[3])):
     assert len(rows) == len(disp), (song, len(rows), len(disp))
     st = align(rows, asr)
     dur = asr[-1][0] + 4
+    if st[-1] > dur - 6:   # 초안이 곡 길이를 넘으면 곡 안으로 고르게 줄임 (싱크 때 다시 찍음)
+        k = (dur - 6 - st[0]) / max(1e-6, st[-1] - st[0])
+        st = [st[0] + (x - st[0]) * k for x in st]
     out = []
     keyn = 0
     for i, (r, text) in enumerate(zip(rows, disp)):

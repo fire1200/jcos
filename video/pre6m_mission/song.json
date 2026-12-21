@@ -1,0 +1,27 @@
+{
+ "duration": 127.58,
+ "title": "암호 상자를 열어라!",
+ "subtitle": "새 학년 미리 보기 예비 6학년 수학",
+ "intro_end": 0.0,
+ "outro_start": 999,
+ "scenes": [
+  [
+   0,
+   "magic",
+   11
+  ]
+ ],
+ "effects": {},
+ "fill_gaps": true,
+ "layout": "science",
+ "intro_shots": [
+  "pre5m_01"
+ ],
+ "outro_shots": [
+  "pre5m_03"
+ ],
+ "gap_montage": 2.5,
+ "split_long": 99,
+ "promo": false,
+ "timeline_years": []
+}
