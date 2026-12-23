@@ -200,7 +200,9 @@ for r in Q:
     else:
         add(st, en, "outro", frac(r["text"]), "", "", r["shots"])
 jj = J[1]
-add(T("pre5m_jingle", f(jj, "start")), T("pre5m_jingle", f(jj, "end")), "outro", "미리 보기 끝! 다음에 또 만나!", shots="pre5m_04")
+# 그림 2차(가사 한 줄에 그림 한 장)가 있으면 마지막 장면은 그 학년의 새 교실 앞 그림 e
+END = f"pre{G}m_e" if os.path.exists(os.path.join(OUT, "images", f"pre{G}m_e.png")) else "pre5m_04"
+add(T("pre5m_jingle", f(jj, "start")), T("pre5m_jingle", f(jj, "end")), "outro", "미리 보기 끝! 다음에 또 만나!", shots=END)
 w = csv.DictWriter(open(os.path.join(OUT, "timing.csv"), "w", newline=""), fieldnames=list(out[0].keys()))
 w.writeheader(); w.writerows(out)
 
@@ -213,7 +215,7 @@ cfg = {
     "intro_end": round(T("pre5m_jingle", f(J[0], "end")) + .45 + BAR - .3, 2),
     "outro_start": 999,
     "scenes": [[0, "magic", 11]], "effects": {}, "fill_gaps": True, "layout": "science",
-    "intro_shots": ["pre5m_01"], "outro_shots": ["pre5m_04"],
+    "intro_shots": ["pre5m_01"], "outro_shots": [END],
     "gap_montage": 2.5, "split_long": 99, "promo": False,
     "card_style": "soft", "cards_module": CARDS_MOD, "soft_maxw": 620, "soft_panel": True,
     "overlay_module": "pre5m_overlay",
@@ -225,7 +227,7 @@ cfg = {
               "hits": [float(x["start"]) for x in out if x["kind"] == "quizr"],
               "hud_to": round(q_end + .2, 2)},
     "recap": {"start": round(q_end + .3, 2), "end": round(DUR - .2, 2), "pages": [
-        {"title": "오늘 모은 열쇠 4개", "items": RECAP4, "sticker": "pre5m_04"},
+        {"title": "오늘 모은 열쇠 4개", "items": RECAP4, "sticker": END},
         {"title": "학습지 무료", "items": ["보스 문제 5개 학습지", "네이버 블로그 「호크마 차일드 스터디」", "방학 4주 계획표도 함께"], "sticker": "pre5m_01"}]},
 }
 json.dump(cfg, open(os.path.join(OUT, "song.json"), "w"), ensure_ascii=False, indent=1)
