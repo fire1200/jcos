@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_세계수도_2편</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+
+.sec { border:1.3px solid var(--line); border-radius:4mm; padding:3.2mm 4.5mm; margin-bottom:3.5mm; }
+.sech { font-family: Noto, sans-serif; font-weight:700; font-size:11.5pt; color:var(--accent); margin-bottom:1.5mm; }
+.unit { border:1.3px solid var(--line); border-radius:4mm; padding:2.6mm 4mm; margin-bottom:3mm; display:flex; gap:4mm; align-items:center; }
+.unit .body { flex:1; }
+.unith { font-family: Noto, sans-serif; font-weight:700; font-size:11.5pt; }
+.unith b { color:#fff; background:var(--accent); border-radius:2mm; padding:0.3mm 2.2mm; margin-right:2mm; }
+.keybox { width:19mm; height:19mm; border:2px dashed var(--warmline); border-radius:3mm; display:flex; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; font-size:8.5pt; color:#b7791f; text-align:center; line-height:1.3; flex:none; background:var(--warm); }
+.lyric2 { font-size:12pt; line-height:1.95; }
+.hp { display:flex; align-items:center; gap:2mm; font-family: Noto, sans-serif; font-size:10pt; color:#7b3fbf; margin:1mm 0 3mm; }
+.hp span { width:13mm; height:6.5mm; border:1.6px solid #9b5de5; border-radius:1.6mm; background:#f6efff; }
+.pq { border-bottom:1px solid var(--line); padding:2.2mm 0; display:flex; gap:3mm; }
+.pq .n { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:#9b5de5; border-radius:50%; width:6.5mm; height:6.5mm;
+  display:flex; align-items:center; justify-content:center; font-size:9.5pt; flex:none; }
+.pq.ch .n { background:var(--accent); }
+.pq .t { flex:1; font-size:12pt; line-height:1.5; }
+.pq .work { height:11mm; border:1px dashed #c9d2dc; border-radius:2mm; margin-top:1.5mm; font-size:8.5pt; color:#9aa5b1; padding:0.8mm 2mm; }
+.pq .a { width:40mm; border-bottom:1.3px solid #9aa5b1; height:7mm; flex:none; align-self:flex-end; }
+.match { display:flex; justify-content:space-between; font-size:12pt; padding:0 4mm; }
+.match .col div { height:9.5mm; display:flex; align-items:center; gap:2.5mm; }
+.match .col.r div { justify-content:flex-start; }
+.dot { width:3mm; height:3mm; border-radius:50%; background:#52606d; display:inline-block; flex:none; }
+.ex { font-size:11.5pt; line-height:1.6; padding:1.6mm 0; display:flex; gap:2mm; }
+.ex .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.trace { display:flex; gap:2.5mm; margin:2mm 0 1mm; }
+.trace > span { width:17mm; height:17mm; border:1.2px solid #c9d2dc; display:flex; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; font-size:30pt; color:#d5dde6;
+  background: linear-gradient(#eef1f4,#eef1f4) center/1px 100% no-repeat, linear-gradient(#eef1f4,#eef1f4) center/100% 1px no-repeat; }
+.trace .k { width:auto; height:auto; border:0; background:none; font-size:12pt; color:var(--ink); padding:0 2mm; display:block; line-height:1.4; font-family: Body, Noto, sans-serif; }
+.ox { display:flex; align-items:center; gap:3mm; font-size:12pt; padding:2.1mm 0; border-bottom:1px solid var(--line); }
+.ox .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; }
+.ox .t { flex:1; }
+.ox .c { width:9mm; height:9mm; border:1.4px solid #9aa5b1; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; color:#9aa5b1; font-size:11pt; }
+.stamps { display:grid; grid-template-columns:repeat(5, 1fr); gap:2.5mm 3mm; margin-top:2mm; }
+.stamps div { text-align:center; font-size:9.5pt; }
+.stamps div span { display:flex; width:21mm; height:21mm; margin:0 auto 1mm; border:2px dashed #e0a3a3; border-radius:50%; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; font-size:8pt; color:#d99; }
+.cards { display:grid; grid-template-columns:1fr 1fr; border-top:1px dashed #9aa5b1; border-left:1px dashed #9aa5b1; margin-top:2mm; }
+.card { border-right:1px dashed #9aa5b1; border-bottom:1px dashed #9aa5b1; height:49mm; padding:3mm 4mm; position:relative; overflow:hidden; }
+.card .no { position:absolute; right:3.5mm; top:2.5mm; font-family: Noto, sans-serif; font-weight:700; color:var(--accent); font-size:10pt; }
+.card .w { font-family: Head, Noto, sans-serif; font-size:23pt; line-height:1.1; }
+.card .h { font-family: Noto, sans-serif; font-size:14pt; color:var(--sub); letter-spacing:2px; margin:0.5mm 0 1.2mm; }
+.card .m { font-size:10.8pt; line-height:1.35; }
+.card .e { font-size:9.3pt; color:var(--sub); line-height:1.35; margin-top:1.2mm; }
+.card .e b { color:var(--ink); }
+.card .cont { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--accent); background:var(--soft); border-radius:2mm; padding:0.3mm 2mm; }
+.card .cap { font-family: Head, Noto, sans-serif; font-size:19pt; color:var(--accent); margin:1mm 0; }
+.card .trap { font-size:9.5pt; color:#c0392b; margin-top:1mm; padding-right:22mm; }
+.card .m.cm { padding-right:22mm; }
+.card .stamp { position:absolute; right:4mm; bottom:4mm; width:19mm; height:19mm; border:2px solid #e57373; border-radius:50%; color:#e57373;
+  display:flex; align-items:center; justify-content:center; font-family: Head, Noto, sans-serif; font-size:13pt; transform:rotate(-12deg); opacity:.75; }
+.g50 { width:100%; border-collapse:collapse; table-layout:fixed; }
+.g50 th { font-size:9.5pt; text-align:center; padding:1.6mm 1mm; }
+.g50 td { vertical-align:top; padding:1.1mm 1.4mm; border:1px solid var(--line); height:19.5mm; }
+.g50 .w { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; }
+.g50 .h { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); letter-spacing:1px; }
+.g50 .m { font-size:8.6pt; line-height:1.25; margin-top:0.4mm; }
+.t30 td { font-size:9.2pt; padding:0.7mm 2mm; line-height:1.25; }
+.t30 th { padding:1.2mm 2mm; }
+.t30 .sh td { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); }
+.small { font-size:9.5pt; color:var(--sub); }
+</style></head><body><section class="page "><div class="band">지구 한 바퀴 냥냥 여행 · 수도 편 2 · 빈칸 학습지</div><h1><em>유럽</em> 나라와 수도</h1>
+<p class="lead">영상을 본 뒤 풀어요. 막히면 "수도는? 쾅!" 노래를 한 번 더 들어 봐요.</p>
+<div class="sec"><div class="sech">① 노래 가사의 빈칸에 수도를 써요 <span class="bank">보기 베를린 · 로마 · 마드리드 · 파리 · 런던</span></div><div class="lyric"><div>♪ 영국의 수도는? <span class="blank" style="min-width:34mm"></span>! 쾅! 빅벤!</div><div>♪ 프랑스의 수도는? <span class="blank" style="min-width:34mm"></span>! 쾅! 에펠탑!</div><div>♪ 독일의 수도는? <span class="blank" style="min-width:34mm"></span>! 쾅! 브란덴부르크 문!</div><div>♪ 이탈리아의 수도는? <span class="blank" style="min-width:34mm"></span>! 쾅! 콜로세움!</div><div>♪ 스페인의 수도는? <span class="blank" style="min-width:34mm"></span>! 쾅! 플라멩코!</div></div></div>
+<div class="sec"><div class="sech">② 나라와 수도를 선으로 이어요</div><div class="match"><div class="col"><div>포르투갈 <span class="dot"></span></div><div>그리스 <span class="dot"></span></div><div>러시아 <span class="dot"></span></div><div>노르웨이 <span class="dot"></span></div><div>폴란드 <span class="dot"></span></div></div><div class="col r"><div><span class="dot"></span> 바르샤바</div><div><span class="dot"></span> 오슬로</div><div><span class="dot"></span> 리스본</div><div><span class="dot"></span> 모스크바</div><div><span class="dot"></span> 아테네</div></div></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>정답은 3쪽(부모님용)에 있어요 · 수도 도장 카드 10장도 블로그에서 받을 수 있어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page "><div class="band">지구 한 바퀴 냥냥 여행 · 수도 편 2 · 빈칸 학습지</div>
+<div class="sec"><div class="sech">③ 함정 수도를 조심! 맞으면 O, 틀리면 ✕</div><div class="ox"><span class="n">1</span><span class="t">영국의 수도는 파리다.</span><span class="c">O</span><span class="c">✕</span></div><div class="ox"><span class="n">2</span><span class="t">독일의 수도는 베를린이다.</span><span class="c">O</span><span class="c">✕</span></div><div class="ox"><span class="n">3</span><span class="t">스페인의 수도는 리스본이다.</span><span class="c">O</span><span class="c">✕</span></div><div class="ox"><span class="n">4</span><span class="t">그리스의 수도는 아테네다.</span><span class="c">O</span><span class="c">✕</span></div><div class="ox"><span class="n">5</span><span class="t">노르웨이의 수도는 바르샤바다.</span><span class="c">O</span><span class="c">✕</span></div></div>
+<div class="sec"><div class="sech">④ 영상 퀴즈를 다시 풀어요</div><div class="qq"><span class="n">1</span><span class="t">에펠탑이 있는 프랑스의 수도는?</span><span class="a"></span></div><div class="qq"><span class="n">2</span><span class="t">콜로세움이 있는 이탈리아의 수도는?</span><span class="a"></span></div><div class="qq"><span class="n">3</span><span class="t">파르테논 신전이 있는 그리스의 수도는?</span><span class="a"></span></div></div>
+<div class="sec"><div class="sech">⑤ 내 여권 도장판: 수도를 말할 수 있는 나라에 색칠해요</div><div class="stamps"><div><span>수도를 말하면<br>색칠</span>영국</div><div><span>수도를 말하면<br>색칠</span>프랑스</div><div><span>수도를 말하면<br>색칠</span>독일</div><div><span>수도를 말하면<br>색칠</span>이탈리아</div><div><span>수도를 말하면<br>색칠</span>스페인</div><div><span>수도를 말하면<br>색칠</span>포르투갈</div><div><span>수도를 말하면<br>색칠</span>그리스</div><div><span>수도를 말하면<br>색칠</span>러시아</div><div><span>수도를 말하면<br>색칠</span>노르웨이</div><div><span>수도를 말하면<br>색칠</span>폴란드</div></div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>6학년 2학기 사회 「세계의 여러 나라」와 이어져요 · 수도가 둘이거나 논란이 있는 나라는 넣지 않았어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답 (부모님용)</div><h1><em>수도 편 2</em> 빈칸 학습지 정답</h1>
+<p class="lead">틀린 나라는 수도 카드로 한 번 더 "쾅!" 놀이를 해 보세요.</p><table><tr><td class="wk" colspan="2">① 노래 가사 빈칸</td></tr><tr><td style="width:36mm">영국</td><td><b>런던</b></td></tr><tr><td style="width:36mm">프랑스</td><td><b>파리</b></td></tr><tr><td style="width:36mm">독일</td><td><b>베를린</b></td></tr><tr><td style="width:36mm">이탈리아</td><td><b>로마</b></td></tr><tr><td style="width:36mm">스페인</td><td><b>마드리드</b></td></tr><tr><td class="wk" colspan="2">② 나라와 수도 잇기</td></tr><tr><td>포르투갈</td><td><b>리스본</b></td></tr><tr><td>그리스</td><td><b>아테네</b></td></tr><tr><td>러시아</td><td><b>모스크바</b></td></tr><tr><td>노르웨이</td><td><b>오슬로</b></td></tr><tr><td>폴란드</td><td><b>바르샤바</b></td></tr><tr><td class="wk" colspan="2">③ 함정 수도 OX</td></tr><tr><td>1</td><td><b>✕</b> &nbsp;<span class="small">파리는 프랑스의 수도, 영국은 런던</span></td></tr><tr><td>2</td><td><b>O</b> &nbsp;<span class="small"></span></td></tr><tr><td>3</td><td><b>✕</b> &nbsp;<span class="small">리스본은 포르투갈의 수도, 스페인은 마드리드</span></td></tr><tr><td>4</td><td><b>O</b> &nbsp;<span class="small"></span></td></tr><tr><td>5</td><td><b>✕</b> &nbsp;<span class="small">바르샤바는 폴란드의 수도, 노르웨이는 오슬로</span></td></tr><tr><td class="wk" colspan="2">④ 영상 퀴즈</td></tr><tr><td>1</td><td><b>파리</b></td></tr><tr><td>2</td><td><b>로마</b></td></tr><tr><td>3</td><td><b>아테네</b></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>지구 한 바퀴 냥냥 여행 · 수도 편 2 · 빈칸 학습지 정답<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>

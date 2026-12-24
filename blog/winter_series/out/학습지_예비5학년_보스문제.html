@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>학습지_예비5학년_보스문제</title><style>
+@font-face { font-family: Body; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/GowunDodum.ttf'); }
+@font-face { font-family: Head; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/BlackHanSans-Regular.ttf'); }
+@font-face { font-family: Noto; src: url('file:///home/user/jcos/video/short_0_prehistory/assets/fonts/NotoSansKR.ttf'); }
+:root { --ink:#1f2933; --sub:#52606d; --line:#d9e2ec; --accent:#2f6fde; --soft:#eef4ff; --warm:#fff6e5; --warmline:#f0c36d; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: Body, Noto, sans-serif; color: var(--ink); background:#fff; }
+.page { width:210mm; height:297mm; padding:14mm 14mm 12mm; position:relative; page-break-after: always; overflow:hidden; }
+.band { font-family: Noto, sans-serif; font-size:11pt; color:var(--accent); font-weight:700; letter-spacing:.5px; }
+h1 { font-family: Head, Noto, sans-serif; font-weight:400; font-size:30pt; margin:2mm 0 1mm; line-height:1.15; }
+h1 em { font-style:normal; color: var(--accent); }
+.lead { font-size:12pt; color:var(--sub); margin:0 0 5mm; }
+.parent { background: var(--warm); border:1.2px solid var(--warmline); border-radius:4mm; padding:3mm 5mm; font-size:10.5pt; line-height:1.55; margin-bottom:4mm; }
+.parent b { font-family: Noto, sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:10pt; }
+a { color: inherit; text-decoration: none; }
+th { white-space:nowrap; font-family: Noto, sans-serif; font-weight:700; background: var(--soft); color: var(--accent); padding:2mm; border-bottom:1.5px solid var(--accent); text-align:left; }
+td { padding:1.5mm 2mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.wk { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); font-size:10pt; }
+.box { display:inline-block; width:4.2mm; height:4.2mm; border:1.3px solid #9aa5b1; border-radius:1mm; margin-right:1.2mm; vertical-align:-0.8mm; }
+.chk { white-space:nowrap; font-size:9.5pt; color:var(--sub); }
+.tag { font-family: Noto, sans-serif; font-size:8.5pt; padding:0.4mm 1.6mm; border-radius:2mm; background:#e3ecfb; color:var(--accent); margin-right:1.5mm; white-space:nowrap; }
+.tag.new { background:#fde8e8; color:#c0392b; }
+.foot { position:absolute; left:14mm; right:14mm; bottom:10mm; display:flex; align-items:center; gap:4mm; font-size:9.5pt; color:var(--sub); border-top:1px solid var(--line); padding-top:3mm; }
+.foot img { width:18mm; height:18mm; }
+.q { display:flex; gap:3mm; padding:3.2mm 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.qn { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:var(--accent); border-radius:50%; width:7mm; height:7mm; display:flex; align-items:center; justify-content:center; font-size:10pt; flex:none; }
+.qt { flex:1; font-size:12pt; line-height:1.55; }
+.qs { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); }
+.ans { width:46mm; border-bottom:1.3px solid #9aa5b1; height:8mm; flex:none; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.9em; line-height:1.05; margin:0 0.5mm; }
+.frac span:first-child { border-bottom:1.2px solid currentColor; padding:0 0.8mm; }
+.score { display:flex; gap:4mm; margin-top:4mm; font-size:11pt; }
+.score div { flex:1; border:1.2px solid var(--line); border-radius:3mm; padding:3mm 4mm; }
+.key td { font-size:10.5pt; }
+
+.day { border:1.3px solid var(--line); border-radius:4mm; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.dayh { display:flex; align-items:center; gap:3mm; margin-bottom:2mm; }
+.dayn { font-family: Head, Noto, sans-serif; font-size:17pt; color:#fff; background:var(--accent); border-radius:2.5mm; padding:0.5mm 3mm; }
+.dayt { font-size:11.5pt; font-family: Noto, sans-serif; font-weight:700; }
+.step { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; color:var(--accent); margin:2.5mm 0 1mm; }
+.lyric { font-size:12.5pt; line-height:2.1; padding-left:2mm; }
+.blank { display:inline-block; min-width:24mm; border-bottom:1.4px solid #52606d; margin:0 1.5mm; }
+.bank { display:inline-block; font-size:10pt; background:#f7f9fc; border:1px dashed #9aa5b1; border-radius:2mm; padding:0.6mm 3mm; margin-left:2mm; color:var(--sub); }
+.qq { display:flex; gap:2mm; font-size:11.5pt; line-height:1.5; padding:1.6mm 0; align-items:flex-end; }
+.qq .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.qq .t { flex:1; }
+.qq .a { width:42mm; border-bottom:1.3px solid #9aa5b1; height:6mm; flex:none; }
+.weekly { border:1.3px solid var(--warmline); background:var(--warm); border-radius:4mm; padding:4mm 5mm; font-size:11pt; line-height:1.9; }
+
+.sec { border:1.3px solid var(--line); border-radius:4mm; padding:3.2mm 4.5mm; margin-bottom:3.5mm; }
+.sech { font-family: Noto, sans-serif; font-weight:700; font-size:11.5pt; color:var(--accent); margin-bottom:1.5mm; }
+.unit { border:1.3px solid var(--line); border-radius:4mm; padding:2.6mm 4mm; margin-bottom:3mm; display:flex; gap:4mm; align-items:center; }
+.unit .body { flex:1; }
+.unith { font-family: Noto, sans-serif; font-weight:700; font-size:11.5pt; }
+.unith b { color:#fff; background:var(--accent); border-radius:2mm; padding:0.3mm 2.2mm; margin-right:2mm; }
+.keybox { width:19mm; height:19mm; border:2px dashed var(--warmline); border-radius:3mm; display:flex; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; font-size:8.5pt; color:#b7791f; text-align:center; line-height:1.3; flex:none; background:var(--warm); }
+.lyric2 { font-size:12pt; line-height:1.95; }
+.hp { display:flex; align-items:center; gap:2mm; font-family: Noto, sans-serif; font-size:10pt; color:#7b3fbf; margin:1mm 0 3mm; }
+.hp span { width:13mm; height:6.5mm; border:1.6px solid #9b5de5; border-radius:1.6mm; background:#f6efff; }
+.pq { border-bottom:1px solid var(--line); padding:2.2mm 0; display:flex; gap:3mm; }
+.pq .n { font-family: Noto, sans-serif; font-weight:700; color:#fff; background:#9b5de5; border-radius:50%; width:6.5mm; height:6.5mm;
+  display:flex; align-items:center; justify-content:center; font-size:9.5pt; flex:none; }
+.pq.ch .n { background:var(--accent); }
+.pq .t { flex:1; font-size:12pt; line-height:1.5; }
+.pq .work { height:11mm; border:1px dashed #c9d2dc; border-radius:2mm; margin-top:1.5mm; font-size:8.5pt; color:#9aa5b1; padding:0.8mm 2mm; }
+.pq .a { width:40mm; border-bottom:1.3px solid #9aa5b1; height:7mm; flex:none; align-self:flex-end; }
+.match { display:flex; justify-content:space-between; font-size:12pt; padding:0 4mm; }
+.match .col div { height:9.5mm; display:flex; align-items:center; gap:2.5mm; }
+.match .col.r div { justify-content:flex-start; }
+.dot { width:3mm; height:3mm; border-radius:50%; background:#52606d; display:inline-block; flex:none; }
+.ex { font-size:11.5pt; line-height:1.6; padding:1.6mm 0; display:flex; gap:2mm; }
+.ex .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; flex:none; }
+.trace { display:flex; gap:2.5mm; margin:2mm 0 1mm; }
+.trace > span { width:17mm; height:17mm; border:1.2px solid #c9d2dc; display:flex; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; font-size:30pt; color:#d5dde6;
+  background: linear-gradient(#eef1f4,#eef1f4) center/1px 100% no-repeat, linear-gradient(#eef1f4,#eef1f4) center/100% 1px no-repeat; }
+.trace .k { width:auto; height:auto; border:0; background:none; font-size:12pt; color:var(--ink); padding:0 2mm; display:block; line-height:1.4; font-family: Body, Noto, sans-serif; }
+.ox { display:flex; align-items:center; gap:3mm; font-size:12pt; padding:2.1mm 0; border-bottom:1px solid var(--line); }
+.ox .n { font-family: Noto, sans-serif; font-weight:700; color:var(--accent); width:5mm; }
+.ox .t { flex:1; }
+.ox .c { width:9mm; height:9mm; border:1.4px solid #9aa5b1; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; color:#9aa5b1; font-size:11pt; }
+.stamps { display:grid; grid-template-columns:repeat(5, 1fr); gap:2.5mm 3mm; margin-top:2mm; }
+.stamps div { text-align:center; font-size:9.5pt; }
+.stamps div span { display:flex; width:21mm; height:21mm; margin:0 auto 1mm; border:2px dashed #e0a3a3; border-radius:50%; align-items:center; justify-content:center;
+  font-family: Noto, sans-serif; font-size:8pt; color:#d99; }
+.cards { display:grid; grid-template-columns:1fr 1fr; border-top:1px dashed #9aa5b1; border-left:1px dashed #9aa5b1; margin-top:2mm; }
+.card { border-right:1px dashed #9aa5b1; border-bottom:1px dashed #9aa5b1; height:49mm; padding:3mm 4mm; position:relative; overflow:hidden; }
+.card .no { position:absolute; right:3.5mm; top:2.5mm; font-family: Noto, sans-serif; font-weight:700; color:var(--accent); font-size:10pt; }
+.card .w { font-family: Head, Noto, sans-serif; font-size:23pt; line-height:1.1; }
+.card .h { font-family: Noto, sans-serif; font-size:14pt; color:var(--sub); letter-spacing:2px; margin:0.5mm 0 1.2mm; }
+.card .m { font-size:10.8pt; line-height:1.35; }
+.card .e { font-size:9.3pt; color:var(--sub); line-height:1.35; margin-top:1.2mm; }
+.card .e b { color:var(--ink); }
+.card .cont { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--accent); background:var(--soft); border-radius:2mm; padding:0.3mm 2mm; }
+.card .cap { font-family: Head, Noto, sans-serif; font-size:19pt; color:var(--accent); margin:1mm 0; }
+.card .trap { font-size:9.5pt; color:#c0392b; margin-top:1mm; padding-right:22mm; }
+.card .m.cm { padding-right:22mm; }
+.card .stamp { position:absolute; right:4mm; bottom:4mm; width:19mm; height:19mm; border:2px solid #e57373; border-radius:50%; color:#e57373;
+  display:flex; align-items:center; justify-content:center; font-family: Head, Noto, sans-serif; font-size:13pt; transform:rotate(-12deg); opacity:.75; }
+.g50 { width:100%; border-collapse:collapse; table-layout:fixed; }
+.g50 th { font-size:9.5pt; text-align:center; padding:1.6mm 1mm; }
+.g50 td { vertical-align:top; padding:1.1mm 1.4mm; border:1px solid var(--line); height:19.5mm; }
+.g50 .w { font-family: Noto, sans-serif; font-weight:700; font-size:10pt; }
+.g50 .h { font-family: Noto, sans-serif; font-size:8.5pt; color:var(--sub); letter-spacing:1px; }
+.g50 .m { font-size:8.6pt; line-height:1.25; margin-top:0.4mm; }
+.t30 td { font-size:9.2pt; padding:0.7mm 2mm; line-height:1.25; }
+.t30 th { padding:1.2mm 2mm; }
+.t30 .sh td { font-family: Noto, sans-serif; font-weight:700; background:#f7f9fc; color:var(--sub); }
+.small { font-size:9.5pt; color:var(--sub); }
+</style></head><body><section class="page "><div class="band">방학특강 선행학습 · 새 학년 미리 보기 · 보스 문제 학습지</div><h1><em>예비 5학년</em> 수학 미션</h1>
+<p class="lead">「새 학년 미리 보기」 영상을 본 뒤 풀어요. 열쇠 4개를 다 모으면 다음 쪽 보스 문제에 도전!</p>
+<div class="step">① 노래를 떠올리며 빈칸을 채워요</div><div class="unit"><div class="body"><div class="unith"><b>열쇠 ①</b>혼합 계산 <span class="bank">보기 왼쪽 · 괄호 · 먼저</span></div>
+<div class="lyric2"><div>♪ 괄호가 있으면 <span class="blank"></span> 먼저!</div><div>♪ 곱셈 나눗셈은 덧셈 뺄셈보다 <span class="blank"></span>!</div><div>♪ 순서가 같으면 <span class="blank"></span>부터!</div></div></div><div class="keybox">다 맞히면<br>열쇠 색칠</div></div><div class="unit"><div class="body"><div class="unith"><b>열쇠 ②</b>약수와 배수 <span class="bank">보기 짝꿍 · 배수 · 약수</span></div>
+<div class="lyric2"><div>♪ 나누어떨어지게 하는 수, <span class="blank"></span>!</div><div>♪ 12의 약수, <span class="blank"></span>으로 찾자!</div><div>♪ 몇 배 한 수는 <span class="blank"></span>!</div></div></div><div class="keybox">다 맞히면<br>열쇠 색칠</div></div><div class="unit"><div class="body"><div class="unith"><b>열쇠 ③</b>약분과 통분 <span class="bank">보기 <span class="frac"><span>5</span><span>6</span></span> · 약분 · 통분</span></div>
+<div class="lyric2"><div>♪ 분모 분자를 같은 수로 나누면 <span class="blank"></span>!</div><div>♪ 분모를 같게 맞추면 <span class="blank"></span>!</div><div>♪ <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>3</span><span>6</span></span> + <span class="frac"><span>2</span><span>6</span></span> = <span class="blank"></span></div></div></div><div class="keybox">다 맞히면<br>열쇠 색칠</div></div><div class="unit"><div class="body"><div class="unith"><b>열쇠 ④</b>넓이와 대응 <span class="bank">보기 12 · 4 · 2</span></div>
+<div class="lyric2"><div>♪ 삼각형은 밑변 × 높이 ÷ <span class="blank"></span>!</div><div>♪ 밑변 6, 높이 4, 넓이는 <span class="blank"></span>!</div><div>♪ 의자 하나에 다리 4개, 다리 수는 의자 수 × <span class="blank"></span>!</div></div></div><div class="keybox">다 맞히면<br>열쇠 색칠</div></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>정답과 풀이는 3쪽(부모님용)에 있어요 · 영상은 블로그 글에서 바로 볼 수 있어요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page "><div class="band">방학특강 선행학습 · 새 학년 미리 보기 · 보스 문제 학습지</div>
+<div class="step">② 보스 문제 5개 (영상 속 문제예요. 5초 생각하고 풀어요)</div>
+<div class="hp">보스 체력 <span></span><span></span><span></span><span></span><span></span> 맞힌 만큼 칸에 ✕ 표시</div><div class="pq"><span class="n">1</span><div class="t">17 − 2 × 5 = ?<div class="work">풀이</div></div><span class="a"></span></div><div class="pq"><span class="n">2</span><div class="t">8의 약수를 모두 쓰세요.<div class="work">풀이</div></div><span class="a"></span></div><div class="pq"><span class="n">3</span><div class="t"><span class="frac"><span>4</span><span>6</span></span>를 약분하면?<div class="work">풀이</div></div><span class="a"></span></div><div class="pq"><span class="n">4</span><div class="t">밑변 8 cm, 높이 5 cm인 삼각형의 넓이는?<div class="work">풀이</div></div><span class="a"></span></div><div class="pq"><span class="n">5</span><div class="t"><span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>4</span></span> = ?<div class="work">풀이</div></div><span class="a"></span></div>
+<div class="step" style="margin-top:4mm">③ 도전 문제 3개 (같은 방법, 새 수)</div><div class="pq ch"><span class="n">1</span><div class="t">30 − 4 × 6 = ?<div class="work">풀이</div></div><span class="a"></span></div><div class="pq ch"><span class="n">2</span><div class="t">20의 약수를 모두 쓰세요.<div class="work">풀이</div></div><span class="a"></span></div><div class="pq ch"><span class="n">3</span><div class="t"><span class="frac"><span>2</span><span>3</span></span> + <span class="frac"><span>1</span><span>6</span></span> = ?<div class="work">풀이</div></div><span class="a"></span></div>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>2022 개정 교육과정 기준 · 교과서는 출판사마다 단원 이름과 순서가 달라요.<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section><section class="page key"><div class="band">정답과 풀이 (부모님용)</div><h1><em>예비 5학년</em> 보스 문제 정답</h1>
+<p class="lead">틀린 문제는 영상의 그 열쇠 장면을 한 번 더 보고 다시 풀게 해 주세요.</p>
+<table><tr><td class="wk" colspan="2">① 열쇠 4개 빈칸</td></tr><tr><td style="width:46mm">열쇠 ① 혼합 계산</td><td><b>괄호, 먼저, 왼쪽</b></td></tr><tr><td style="width:46mm">열쇠 ② 약수와 배수</td><td><b>약수, 짝꿍, 배수</b></td></tr><tr><td style="width:46mm">열쇠 ③ 약분과 통분</td><td><b>약분, 통분, <span class="frac"><span>5</span><span>6</span></span></b></td></tr><tr><td style="width:46mm">열쇠 ④ 넓이와 대응</td><td><b>2, 12, 4</b></td></tr><tr><td class="wk" colspan="2">② 보스 문제</td></tr><tr><td>보스 1</td><td><b>7</b> &nbsp;<span class="small">곱셈 먼저: 2 × 5 = 10, 17 − 10 = 7</span></td></tr><tr><td>보스 2</td><td><b>1, 2, 4, 8</b> &nbsp;<span class="small">짝꿍 찾기: 1 × 8, 2 × 4</span></td></tr><tr><td>보스 3</td><td><b><span class="frac"><span>2</span><span>3</span></span></b> &nbsp;<span class="small">분모와 분자를 2로 나누기</span></td></tr><tr><td>보스 4</td><td><b>20 cm²</b> &nbsp;<span class="small">8 × 5 = 40, 40 ÷ 2 = 20</span></td></tr><tr><td>보스 5</td><td><b><span class="frac"><span>3</span><span>4</span></span></b> &nbsp;<span class="small">통분: <span class="frac"><span>1</span><span>2</span></span> = <span class="frac"><span>2</span><span>4</span></span>, <span class="frac"><span>2</span><span>4</span></span> + <span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>3</span><span>4</span></span></span></td></tr><tr><td class="wk" colspan="2">③ 도전 문제</td></tr><tr><td>도전 1</td><td><b>6</b> &nbsp;<span class="small">곱셈 먼저: 4 × 6 = 24, 30 − 24 = 6</span></td></tr><tr><td>도전 2</td><td><b>1, 2, 4, 5, 10, 20</b> &nbsp;<span class="small">짝꿍 찾기: 1 × 20, 2 × 10, 4 × 5</span></td></tr><tr><td>도전 3</td><td><b><span class="frac"><span>5</span><span>6</span></span></b> &nbsp;<span class="small">통분: <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>4</span><span>6</span></span>, <span class="frac"><span>4</span><span>6</span></span> + <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>5</span><span>6</span></span></span></td></tr></table>
+<div class="foot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALoAAAC6AQAAAAAxdWpcAAABi0lEQVR4nM2YsW0DMQxFH6MDXEobeBTdZkFGygbUKN5AVxqQ8FPQThUjnXXCFSex4Af5+UnJxJ+rffx9Dm8xTDMz4zArmNlGMzMr73H+2pAleWzU670gabzL+WtDs8K8+qDNqwPT7H3O/zFUqBz7pa9w/spw2OVmF33NchJUVf2xmbYPSNJ6VIeZ7WS/X31kh6jEtaiQFEUHNcnJceBrUUV81BnZU69JDpwBVZIkJ+t5opEXo5Kc7KkT2H5BLu44Bd0+71cN2ixcbvu0/QxsT/KRfWSpV0nqJ+AVNapOnaA663kVhrYduxWgSp5ulvryDDpZSQpIQJLS6gzqKQuSQ00n4VXWoEo+siRPHbKfgVcbbRY22GBQByznVTSaQQ39fH7LM+iP6SUL6gCys77j/M4MSCIrgJ3hjhP6uR0GDdBiXj3uOLOgXiOJMTysrsEWqk7+mraPwzba6u68PX/aThVsgqNQvlfHKlYd2TeI0J1AryS5egiCYp5Zr1cPbA6o19QZ2Vf3QTvlm8wPoU4f+R/sGE4AAAAASUVORK5CYII="><div>방학특강 선행학습 「새 학년 미리 보기」 · 보스 문제 학습지 정답<br>호크마 차일드 스터디 · 학습지와 정답 https://blog.naver.com/bhdasul002</div></div></section></body></html>
