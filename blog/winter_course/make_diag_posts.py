@@ -13,6 +13,10 @@ POSTS = os.path.join(HERE, "blog_posts")
 IMG = os.path.join(POSTS, "img")
 os.makedirs(IMG, exist_ok=True)
 
+# 12/25 공개된 코스 A 글 주소
+COURSE_A_URL = {"예비 4학년": "https://blog.naver.com/bhdasul002/224529300762",
+                "예비 5학년": "https://blog.naver.com/bhdasul002/224529302925",
+                "예비 6학년": "https://blog.naver.com/bhdasul002/224529304597"}
 NEXT = {"3학년": "예비 4학년", "4학년": "예비 5학년", "5학년": "예비 6학년", "6학년": None}
 HOOK = {
     "3학년": "3학년 2학기에는 들이와 무게, 분수, 물질의 상태처럼 4학년에서 다시 쓰는 내용이 많아요.",
@@ -37,7 +41,7 @@ def post(grade):
 
 진단지로 구멍을 찾았다면, 이제 새 학년을 미리 볼 차례예요.
 「{nxt} 겨울방학 4주 코스」는 **하루 15분, 월 수 금**으로 4주 동안 진행해요. 1주차에 {grade} 2학기를 한 번 더 점검하고, 2~4주차에 새 학년 1학기를 노래로 미리 들어요.
-계획표와 학습지 4장도 모두 무료예요. [{nxt} 4주 코스 글 주소 넣기]"""
+계획표와 학습지 4장도 모두 무료예요. ▶ {nxt} 4주 코스: {COURSE_A_URL[nxt]}"""
         faq_next = f"**Q. 진단지 다음에는 뭘 하면 좋을까요?**\n「{nxt} 겨울방학 4주 코스」로 이어 가세요. 1주차가 바로 {grade} 2학기 점검이에요."
         tags_next = f"#{nxt.replace(' ', '')}겨울방학 "
     else:
