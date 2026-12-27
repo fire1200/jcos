@@ -647,3 +647,10 @@ def quick_title(f, t, title, stroke=(95, 140, 225), y=110, dur=2.0):
     """2026-11 새 첫 화면: 0초부터 장면을 보여 주고, 큰 제목은 위쪽에 2초만."""
     if t < dur:
         paste(f, big_text(title, 96, (255, 255, 255), stroke), W / 2, y, alpha=max(0.0, min(1.0, (dur - t) / 0.4)))
+
+def follow_badge(f, dt, action, col=(230, 110, 150), dur=2.2):
+    """2027-01 '따라 해요' 표시: 동작이 나오는 줄의 처음 dur초 동안 오른쪽 위에 띄운다."""
+    if dt < 0 or dt > dur: return
+    a = min(1.0, dt / 0.2, (dur - dt) / 0.3)
+    paste(f, big_text("따라 해요!", 54, (255, 255, 255), col), 1660, 90, alpha=a)
+    paste(f, big_text(action, 84, (255, 240, 120), col), 1660, 175, alpha=a, scale=0.9 + 0.1 * ease(min(1, dt / 0.25)))
