@@ -652,5 +652,7 @@ def follow_badge(f, dt, action, col=(230, 110, 150), dur=2.2):
     """2027-01 '따라 해요' 표시: 동작이 나오는 줄의 처음 dur초 동안 오른쪽 위에 띄운다."""
     if dt < 0 or dt > dur: return
     a = min(1.0, dt / 0.2, (dur - dt) / 0.3)
-    paste(f, big_text("따라 해요!", 54, (255, 255, 255), col), 1660, 90, alpha=a)
-    paste(f, big_text(action, 84, (255, 240, 120), col), 1660, 175, alpha=a, scale=0.9 + 0.1 * ease(min(1, dt / 0.25)))
+    top = big_text("따라 해요!", 54, (255, 255, 255), col)
+    img = big_text(action, 84 if len(action) <= 6 else 66, (255, 240, 120), col)
+    paste(f, top, W - 40 - top.width / 2, 90, alpha=a)                     # 오른쪽 끝에 맞춰 잘리지 않게
+    paste(f, img, W - 40 - img.width / 2, 175, alpha=a, scale=0.9 + 0.1 * ease(min(1, dt / 0.25)))

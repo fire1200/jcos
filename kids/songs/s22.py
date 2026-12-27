@@ -16,7 +16,7 @@ def setup(lines, total): return base_setup(lines, total)
 
 def _bg():
     f = vgrad((190, 215, 245), (235, 245, 255)); g = ImageDraw.Draw(f)
-    paste(f, sun(70, "smile"), 1650, 150)
+    paste(f, sun(70, "smile"), 1150, 140)
     for x, s in ((1500, 120), (1750, 90), (300, 80)): paste(f, tree(s, (110, 160, 140)), x, 520 if x > 1000 else 300)
     g.polygon([(0, Y0 + 40), (X0, Y0 + 40), (X1 + 220, Y1 + 40), (W, Y1 + 40), (W, H), (0, H)], fill=(255, 255, 255, 255))
     g.polygon([(0, Y0 + 40), (X0, Y0 + 40), (X0, Y0 + 70), (0, Y0 + 70)], fill=(240, 246, 255, 255))
